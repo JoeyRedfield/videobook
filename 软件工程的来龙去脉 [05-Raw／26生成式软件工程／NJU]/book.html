@@ -7,24 +7,55 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
         /* ── 基础重置 ── */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            color-scheme: light;
+            color-scheme: light dark;
             --bg-primary: #f7f7f8;
             --bg-secondary: #ffffff;
             --bg-card: #eef0f3;
             --bg-code: #f2f3f5;
             --text-primary: #1f2328;
+            --text-strong: #0f172a;
             --text-secondary: #57606a;
             --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
             --accent: #2563eb;
             --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
             --border: #d9dce1;
             --border-subtle: #e7e9ec;
             --radius: 12px;
             --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
         }
 
         html {
@@ -32,7 +63,7 @@
         }
 
         body {
-            font-family: 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.8;
@@ -82,7 +113,7 @@
             font-size: 2.2em;
             font-weight: 700;
             margin: 0 0 12px;
-            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            background: var(--heading-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -112,7 +143,7 @@
         }
 
         strong {
-            color: #0f172a;
+            color: var(--text-strong);
             font-weight: 600;
         }
 
@@ -196,12 +227,12 @@
 
         /* ── 代码 ── */
         code {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
             background: var(--bg-code);
             padding: 2px 7px;
             border-radius: 5px;
             font-size: 0.88em;
-            color: #6d28d9;
+            color: var(--code-text);
         }
 
         pre {
@@ -231,7 +262,7 @@
         }
         .video-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12);
+            box-shadow: var(--shadow-hover);
         }
 
         .video-wrapper {
@@ -286,7 +317,7 @@
         }
         .lightbox-caption {
             position: absolute; bottom: 14px; left: 0; right: 0;
-            text-align: center; color: var(--text-secondary); font-size: 0.85em;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
         }
 
         /* ── 顶部信息栏 ── */
@@ -621,7 +652,7 @@
 <h2 id="2-jev-system-one">2. Jev 与 System One：百毫秒级实时决策打开的赛道</h2>
 <p><em>(参考时间: 00:25)</em></p>
 <p>TypeSafe AI 最新发布了一个<strong>可以实时玩 DOOM（毁灭战士）的模型</strong>，算是基础模型。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_00_32.png" alt="Jev：可以实时玩 DOOM 的模型" loading="lazy">   <p class="video-caption">📷 Jev：可以实时玩 DOOM 的模型<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=32" target="_blank" rel="noopener">回到原视频 (00:00:32)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_00_32.png" alt="Jev：可以实时玩 DOOM 的模型" loading="lazy">   <p class="video-caption">📷 Jev：可以实时玩 DOOM 的模型<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=32" target="_blank" rel="noopener">回到原视频 (00:00:32)</a></p> </div>
 
 <h3 id="21">2.1 它可能是什么架构</h3>
 <p>讲者当场做了一个"盲猜"：它大概是一个 <strong>prefill-only</strong> 的模型——就像一个只能输出一个 token 的 transformer，也可能是别的架构。它的工作方式是：</p>
@@ -702,14 +733,14 @@
 </tr>
 </tbody>
 </table>
-<div class="video-card screenshot-card">   <img src="images/shot_00_03_44.png" alt="GPT-6 生成的 AI 发展史视频" loading="lazy">   <p class="video-caption">📷 GPT-6 生成的 AI 发展史视频<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=224" target="_blank" rel="noopener">回到原视频 (00:03:44)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_03_44.png" alt="GPT-6 生成的 AI 发展史视频" loading="lazy">   <p class="video-caption">📷 GPT-6 生成的 AI 发展史视频<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=224" target="_blank" rel="noopener">回到原视频 (00:03:44)</a></p> </div>
 
 <blockquote>
 <p>"2017 年那个时候你们是在上高中吗？还是在上初中？都没有。现在已经 2026 年了，这已经是接近 10 年以前的事情了。"</p>
 </blockquote>
 <p>发展的速度真的是始料未及：从 2024 年 9 月到现在这么短的时间里，就发生了这么多事情。视频里还提到 <strong>Millennium problem（千禧年难题）"就这么被大力出奇迹给解决了"</strong>。</p>
 <p>讲者顺带联想：如果我们有一个比较好的、比较大的素材库——比如 YouTube 或哔哩哔哩上的内容你本身可以用工具下载——你就拥有了这个世界上所有东西的入口，那么创造任何东西都会变得很容易。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_06_53.png" alt="《硅谷》S1E01 的名场面" loading="lazy">   <p class="video-caption">📷 《硅谷》S1E01 的名场面<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=413" target="_blank" rel="noopener">回到原视频 (00:06:53)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_06_53.png" alt="《硅谷》S1E01 的名场面" loading="lazy">   <p class="video-caption">📷 《硅谷》S1E01 的名场面<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=413" target="_blank" rel="noopener">回到原视频 (00:06:53)</a></p> </div>
 
 <p>他还放了美剧《硅谷》（Silicon Valley）S1E01 的一个名场面：几个伙伴要去做一件改变世界的事情——"千百年来我们这种书呆子一直都被欺负，在人工智能时代终于可以出人头地。"</p>
 <blockquote>
@@ -718,7 +749,7 @@
 <h2 id="4-noam-brown">4. Noam Brown：模型现在的短板是"品味"</h2>
 <p><em>(参考时间: 08:05)</em></p>
 <p>最近有一个来自 OpenAI 的 <strong>Noam Brown</strong> 的访谈。讲者转述了他的判断（"我不知道他泄露了多少"）：<strong>现在 AI 模型的短板是"品味"</strong>——也就是说，模型对"接下来应该做什么"的直觉做得还不够好。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_08_05.png" alt="Noam Brown 的访谈" loading="lazy">   <p class="video-caption">📷 Noam Brown 的访谈<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=485" target="_blank" rel="noopener">回到原视频 (00:08:05)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_08_05.png" alt="Noam Brown 的访谈" loading="lazy">   <p class="video-caption">📷 Noam Brown 的访谈<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=485" target="_blank" rel="noopener">回到原视频 (00:08:05)</a></p> </div>
 
 <ul>
 <li><strong>模型被训练成了 prompt 的"舔狗"</strong>：你说什么，它就盯着那个疯狂地做。</li>
@@ -736,7 +767,7 @@
 <h2 id="5-scaling-law">5. 数据分布工程：scaling law 的第二个维度</h2>
 <p><em>(参考时间: 10:09)</em></p>
 <p>OpenAI 说要 <strong>all in on RSI</strong>（recursive self-improvement）。回头看，<strong>the bitter lesson 到今天就是 the scaling law，而且到今天可能还没有停止。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_10_26.png" alt="GPT-6 发布后的判断：数据分布工程" loading="lazy">   <p class="video-caption">📷 GPT-6 发布后的判断：数据分布工程<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=626" target="_blank" rel="noopener">回到原视频 (00:10:26)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_10_26.png" alt="GPT-6 发布后的判断：数据分布工程" loading="lazy">   <p class="video-caption">📷 GPT-6 发布后的判断：数据分布工程<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=626" target="_blank" rel="noopener">回到原视频 (00:10:26)</a></p> </div>
 
 <p>讲者说，看到 GPT-6 发布以后，他最大的感受是：<strong>OpenAI 摸到了一个门道</strong>。这个门道他不知道该怎么称呼，大概可以叫它<strong>数据分布工程（data distribution engineering）</strong>：</p>
 <ul>
@@ -745,7 +776,7 @@
 </ul>
 <h3 id="51">5.1 第一个维度：更多的数据 → 更好的基模</h3>
 <p>以前的 scaling law 是："更大的模型 + 更多的训练数据 → 基模更好"。所以 <strong>Anthropic 去买书、去"烧书"</strong>（买下纸质书、扫描后销毁）：只要它有了绝版的数据，它就可以比别人更强。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_11_25.png" alt="Anthropic 买书、烧书：绝版语料" loading="lazy">   <p class="video-caption">📷 Anthropic 买书、烧书：绝版语料<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=685" target="_blank" rel="noopener">回到原视频 (00:11:25)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_11_25.png" alt="Anthropic 买书、烧书：绝版语料" loading="lazy">   <p class="video-caption">📷 Anthropic 买书、烧书：绝版语料<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=685" target="_blank" rel="noopener">回到原视频 (00:11:25)</a></p> </div>
 
 <h3 id="52">5.2 第二个维度：加一个新领域 → 所有任务都变好</h3>
 <p>讲者认为他们看到了另一点，而且这一点更可怕：</p>
@@ -770,7 +801,7 @@
 </ul>
 <h2 id="6-rsi">6. RSI 飞轮、学术界的黄昏与"斩杀线"</h2>
 <p><em>(参考时间: 14:24)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_14_26.png" alt="顶会投稿数量创新高，而基模厂已经不 care" loading="lazy">   <p class="video-caption">📷 顶会投稿数量创新高，而基模厂已经不 care<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=866" target="_blank" rel="noopener">回到原视频 (00:14:26)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_14_26.png" alt="顶会投稿数量创新高，而基模厂已经不 care" loading="lazy">   <p class="video-caption">📷 顶会投稿数量创新高，而基模厂已经不 care<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=866" target="_blank" rel="noopener">回到原视频 (00:14:26)</a></p> </div>
 
 <p>基模厂这一侧的判断很冷酷：</p>
 <ul>
@@ -788,7 +819,7 @@
 <li>在那个领域上建立反馈、优化训练分布，<strong>把这个领域以一个插件的形式插进它的基模训练里</strong>，飞轮转起来。</li>
 <li>每次"我要新建一个实验室、投资几十亿美元"，模型能力就往上抬一个台阶——这是一个<strong>几乎可预见能有收益</strong>的事情。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_15_14.png" alt="RSI 闭环：blog post → 数据 → 自我改进" loading="lazy">   <p class="video-caption">📷 RSI 闭环：blog post → 数据 → 自我改进<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=914" target="_blank" rel="noopener">回到原视频 (00:15:14)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_15_14.png" alt="RSI 闭环：blog post → 数据 → 自我改进" loading="lazy">   <p class="video-caption">📷 RSI 闭环：blog post → 数据 → 自我改进<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=914" target="_blank" rel="noopener">回到原视频 (00:15:14)</a></p> </div>
 
 <h3 id="62-idea-peer-review">6.2 学术体系的对照：随机 idea 与 peer review</h3>
 <p>而不是像我们现在学术界：随机地想一个 idea，有没有用不知道，然后去发一篇 paper、接受 peer review。</p>
@@ -797,7 +828,7 @@
 </blockquote>
 <p>讲者说他也和 AI 聊了一会儿，理出了一些方向，至少这些都可以作为一个小领域来做验证：比如<strong>在系统架构上去训练"品味"</strong>，让它做出好的系统设计。"可能到这个学期结束的时候，他们突然推出了下一版的模型，把系统设计加进去了。"</p>
 <p>于是他常在课上开的那个玩笑——笑话 AI 生成的 slop code："你看它架构多么糟糕，1+1 个需求它就崩溃了"——<strong>这些事情可能就永远都不会发生了。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_17_05.png" alt="讲者与 AI 一起理出的、还能剩下的小领域" loading="lazy">   <p class="video-caption">📷 讲者与 AI 一起理出的、还能剩下的小领域<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1025" target="_blank" rel="noopener">回到原视频 (00:17:05)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_17_05.png" alt="讲者与 AI 一起理出的、还能剩下的小领域" loading="lazy">   <p class="video-caption">📷 讲者与 AI 一起理出的、还能剩下的小领域<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1025" target="_blank" rel="noopener">回到原视频 (00:17:05)</a></p> </div>
 
 <h3 id="63-survival-of-the-fittest">6.3 斩杀线：survival of the fittest</h3>
 <p>不管怎么样，我们还是需要上课。需要上课，是因为你还是要上课——因为你还是不能完全地依赖 AI。</p>
@@ -810,7 +841,7 @@
 <h2 id="7-intent-spec-implementation-gap">7. intent → spec → implementation：软件就是这三者之间的 gap</h2>
 <p><em>(参考时间: 18:33)</em></p>
 <p>回到技术内容。上一次讲了版本管理；讲者花了好几次课来说明<strong>软件所面临的问题</strong>：</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_18_41.png" alt="intent、specification、implementation 三者之间的 gap" loading="lazy">   <p class="video-caption">📷 intent、specification、implementation 三者之间的 gap<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1121" target="_blank" rel="noopener">回到原视频 (00:18:41)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_18_41.png" alt="intent、specification、implementation 三者之间的 gap" loading="lazy">   <p class="video-caption">📷 intent、specification、implementation 三者之间的 gap<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1121" target="_blank" rel="noopener">回到原视频 (00:18:41)</a></p> </div>
 
 <ul>
 <li><strong>intent</strong>：你想要什么；</li>
@@ -822,7 +853,7 @@
 <h2 id="8-mvp-gap">8. MVP：用最少的实现去补齐 gap</h2>
 <p><em>(参考时间: 19:00)</em></p>
 <p>今天的答案是：直接做一个 <strong>Minimum Viable Product（MVP）</strong>，一个最小原型。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_19_22.png" alt="MVP：最小可行产品" loading="lazy">   <p class="video-caption">📷 MVP：最小可行产品<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1162" target="_blank" rel="noopener">回到原视频 (00:19:22)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_19_22.png" alt="MVP：最小可行产品" loading="lazy">   <p class="video-caption">📷 MVP：最小可行产品<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1162" target="_blank" rel="noopener">回到原视频 (00:19:22)</a></p> </div>
 
 <p>这件事对大家来说是非常直观的：</p>
 <ul>
@@ -835,14 +866,14 @@
 <h2 id="9-ai-slop-self-service">9. 一个晚上的 AI slop：把打印机和扫描仪抽象成 self-service</h2>
 <p><em>(参考时间: 20:04)</em></p>
 <p>"比如说我那天晚上做了这样的一个东西。所有东西都是 AI slop：我就是开着豆包输入法，然后开了几个终端，来回骂过来、骂我一圈。"</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_20_26.png" alt="自制的 self-service 终端：扫码即走" loading="lazy">   <p class="video-caption">📷 自制的 self-service 终端：扫码即走<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1226" target="_blank" rel="noopener">回到原视频 (00:20:26)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_20_26.png" alt="自制的 self-service 终端：扫码即走" loading="lazy">   <p class="video-caption">📷 自制的 self-service 终端：扫码即走<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1226" target="_blank" rel="noopener">回到原视频 (00:20:26)</a></p> </div>
 
 <p>这是一个<strong>和物理世界有交互</strong>的东西：他有一个标签打印机，它就把标签打出来了。之前买的各种各样的设备，大家都要用设备自带的那个软件去使用，而"那个软件用起来就像吃屎一样"。所以干脆就不要这些软件了——<strong>把所有的厂商软件都屏蔽掉</strong>（当然这也是 AI 做的）。</p>
 <blockquote>
 <p>"哎，sorry——这其实是有一些软件工程智慧的。"</p>
 </blockquote>
 <h3 id="91">9.1 这就是一堂操作系统课</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_00_21_02.png" alt="计算机、总线，和挂在上面的各种设备" loading="lazy">   <p class="video-caption">📷 计算机、总线，和挂在上面的各种设备<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1262" target="_blank" rel="noopener">回到原视频 (00:21:02)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_21_02.png" alt="计算机、总线，和挂在上面的各种设备" loading="lazy">   <p class="video-caption">📷 计算机、总线，和挂在上面的各种设备<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1262" target="_blank" rel="noopener">回到原视频 (00:21:02)</a></p> </div>
 
 <p>我们有一台计算机，计算机的总线上连了一些设备：扫描仪、打印机、各种各样你能想象的东西（"想象任何东西"）。<strong>这就是操作系统课的内容</strong>——anyway，不重要。重要的是：这个码是可以扫的，整个流程是自动的，你们不需要扫码；打印出来的东西会自动上传到我们自己的主页上。</p>
 <p>那我们为什么不能对它做一个抽象？</p>
@@ -882,7 +913,7 @@ print(image)
 <li>这个照片打印机是个<strong>非标的东西</strong>："就我不知道它是什么"，相当于是一个杂牌的，叫 easy scan，不是一个特别标准的设备；</li>
 <li>他就直接告诉 AI：<strong>"我就想要把这个打印机驱动起来。"</strong> AI 一开始也不知道。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_24_30.png" alt="AI 反复打标签来 probe 加热深度参数" loading="lazy">   <p class="video-caption">📷 AI 反复打标签来 probe 加热深度参数<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1470" target="_blank" rel="noopener">回到原视频 (00:24:30)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_24_30.png" alt="AI 反复打标签来 probe 加热深度参数" loading="lazy">   <p class="video-caption">📷 AI 反复打标签来 probe 加热深度参数<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1470" target="_blank" rel="noopener">回到原视频 (00:24:30)</a></p> </div>
 
 <p>比如这个打印机里面有一个选项：它是<strong>热转印</strong>的——就是你们看到的那种贴固定资产的标签：一个碳粉带，在有像素的位置加热，把碳粉烫上去。热转印打印机有一个参数，大概是<strong>加热的程度（深度）</strong>，也就是图像的深度。"我们不知道这个参数是什么意思、应该设什么。"</p>
 <p>于是 <strong>AI 就不停地打标签</strong>：</p>
@@ -898,7 +929,7 @@ print(image)
 <blockquote>
 <p>"我就完全没有监管，我只是问他要一个结果——一个<strong>可验收</strong>的结果。agent 就可以一轮一轮一轮地去把这个事搞定。搞定以后，外边一个前端界面，我就是用嘴输出。"</p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_00_28_12.png" alt="完全定制化的 label print：不要通用" loading="lazy">   <p class="video-caption">📷 完全定制化的 label print：不要通用<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1692" target="_blank" rel="noopener">回到原视频 (00:28:12)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_28_12.png" alt="完全定制化的 label print：不要通用" loading="lazy">   <p class="video-caption">📷 完全定制化的 label print：不要通用<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1692" target="_blank" rel="noopener">回到原视频 (00:28:12)</a></p> </div>
 
 <p>最后这个 label print（标签打印）他完全没管，都是 AI 自己生成的：<strong>它自己 probe 了打印机的参数和当前插入的标签</strong>，完全是定制化的。</p>
 <blockquote>
@@ -907,7 +938,7 @@ print(image)
 <h2 id="11-app">11. 软件公司的消亡：app 沦为一个接口</h2>
 <p><em>(参考时间: 25:20)</em></p>
 <p>所以你看到这个软件会发生根本性的变化。最近也发布了<strong>豆包手机</strong>，讲者认为它也是一个非常好的工程产品，因为它体现了同样的软件工程智慧：<strong>这些 app 都不重要了。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_25_25.png" alt="豆包手机：把 app 抽象成接口" loading="lazy">   <p class="video-caption">📷 豆包手机：把 app 抽象成接口<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1525" target="_blank" rel="noopener">回到原视频 (00:25:25)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_25_25.png" alt="豆包手机：把 app 抽象成接口" loading="lazy">   <p class="video-caption">📷 豆包手机：把 app 抽象成接口<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1525" target="_blank" rel="noopener">回到原视频 (00:25:25)</a></p> </div>
 
 <ul>
 <li>如果我们有一个 <strong>Jev</strong> 这样的模型——"我觉得 Jev 和豆包手机真的是非常配：一个决策，但又是接近实时的"；</li>
@@ -917,7 +948,7 @@ print(image)
 <blockquote>
 <p>"我要点外卖，它就直接调那个应用——应用就沦为了一个点外卖的接口、一个查询数据的接口。"</p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_00_26_28.png" alt="app 给人用，API 给 agent 用" loading="lazy">   <p class="video-caption">📷 app 给人用，API 给 agent 用<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1588" target="_blank" rel="noopener">回到原视频 (00:26:28)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_26_28.png" alt="app 给人用，API 给 agent 用" loading="lazy">   <p class="video-caption">📷 app 给人用，API 给 agent 用<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1588" target="_blank" rel="noopener">回到原视频 (00:26:28)</a></p> </div>
 
 <p>所以 app 是不是有一天全部都要死掉？因为它只要提供接口就行了：<strong>提供一个 app 是给人用的，但如果只要提供一个 API，就可以给 agent 用。</strong></p>
 <div class="highlight"><pre><span></span><code>graph LR
@@ -936,7 +967,7 @@ print(image)
 </ul>
 <p>然后整个软件公司就彻底消亡。你想这个产业链上养活了多少人、多少外包公司。</p>
 <h3 id="111">11.1 一台标签打印机背后的产业链</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_00_27_17.png" alt="一台标签打印机：硬件好做，软件很贵" loading="lazy">   <p class="video-caption">📷 一台标签打印机：硬件好做，软件很贵<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1637" target="_blank" rel="noopener">回到原视频 (00:27:17)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_27_17.png" alt="一台标签打印机：硬件好做，软件很贵" loading="lazy">   <p class="video-caption">📷 一台标签打印机：硬件好做，软件很贵<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1637" target="_blank" rel="noopener">回到原视频 (00:27:17)</a></p> </div>
 
 <p>就以这台标签打印机为例：假设你毕业了要去创业，找到一个细分市场——每个学校、每个单位都需要一个这样的标签打印机，那这是一个不错的市场，你可能卖几百块钱一台，硬件上还是相当有利润可赚的（<strong>因为中国供应链很好</strong>，这种成熟的硬件你肯定能找到供应链）。</p>
 <p>然后你就需要软件。而<strong>软件开发成本在 pre-AI 的时代是非常高的</strong>：</p>
@@ -956,7 +987,7 @@ print(image)
 <li>也许你会花两百块钱买一个小设备——那个设备也是<strong>非标的</strong>，可能也没有 Linux 驱动，但你就想把它搞起来。</li>
 </ul>
 <p>他自己的例子：办公室里有一个<strong>电子墨水屏</strong>，靠一个 Android app 烧写，而那个 app 极度难用。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_30_00.png" alt="用 Claude 逆向 APK 的蓝牙协议" loading="lazy">   <p class="video-caption">📷 用 Claude 逆向 APK 的蓝牙协议<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_30_00.png" alt="用 Claude 逆向 APK 的蓝牙协议" loading="lazy">   <p class="video-caption">📷 用 Claude 逆向 APK 的蓝牙协议<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p> </div>
 
 <ul>
 <li>当然可以用豆包手机那样的 <strong>computer use</strong> 方式来用它；</li>
@@ -969,7 +1000,7 @@ print(image)
 <h2 id="13-1960">13. 1960 年代：硬件贵、码农贵、客户不知道自己要什么</h2>
 <p><em>(参考时间: 30:47)</em></p>
 <p>首先，软件工程是怎么诞生的？在软件还是一个新事物的年代——比如我们回到 <strong>1960 年</strong>：</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_31_00.png" alt="1960 年：一台计算机要占一个很大的房间" loading="lazy">   <p class="video-caption">📷 1960 年：一台计算机要占一个很大的房间<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1860" target="_blank" rel="noopener">回到原视频 (00:31:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_31_00.png" alt="1960 年：一台计算机要占一个很大的房间" loading="lazy">   <p class="video-caption">📷 1960 年：一台计算机要占一个很大的房间<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1860" target="_blank" rel="noopener">回到原视频 (00:31:00)</a></p> </div>
 
 <ul>
 <li><strong>硬件比码农要贵得多。</strong> 一台计算机就要占一个很大的房间（虽然不至于一层楼那么高），而且作为最先进的设备，制造成本也很高。</li>
@@ -978,7 +1009,7 @@ print(image)
 <p>讲者顺手插了一条对照的"最新消息"：<strong>iPhone 18 Pro 采用了 QLC 的闪存颗粒</strong>。"好像也没有关系，因为 iPhone 的主张是你应该把所有东西都存在 iCloud 上"——所以你的数据坏了，它也就这样，它不会对你的数据负责；可能在保修期内闪存坏了，它就给你换一个主板。但你是应该把重要的数据放到 iCloud 上。（今天的厂商都懂得怎么样偷工减料了。）</p>
 <h3 id="131">13.1 码农为什么也很贵</h3>
 <p>因为越早的时候，编程的工具越不成熟，码农是一个非常高智力需求的工种——一直到《硅谷》那部电视剧里面都仍然是这样。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_32_18.png" alt="以前写机器代码要画流程图" loading="lazy">   <p class="video-caption">📷 以前写机器代码要画流程图<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=1938" target="_blank" rel="noopener">回到原视频 (00:32:18)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_32_18.png" alt="以前写机器代码要画流程图" loading="lazy">   <p class="video-caption">📷 以前写机器代码要画流程图<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=1938" target="_blank" rel="noopener">回到原视频 (00:32:18)</a></p> </div>
 
 <p>以前写汇编、写机器代码的时候，大家的要求是<strong>要画流程图</strong>——你们现在肯定不画流程图了。因为那个时候你写的是机器代码：如果不画一个流程图就直接写机器代码，<strong>就跟今天让大模型直接写汇编一样</strong>。你可以做到让它直接写二进制序列的汇编，但你做不到——它需要过度的预训练才能做到这一点。</p>
 <h3 id="132">13.2 高智商人群缺的那块软技能</h3>
@@ -994,13 +1025,13 @@ print(image)
 <li>当然那个时候比如 <strong>NASA</strong>，他们的工程师还会有一些概念——他们要把人类送上月球，或者要在飞机上做一个飞控系统，他们面对的都是这样的需求；</li>
 <li>但他们的客户可能也不完全知道自己想要什么。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_34_21.png" alt="Dijkstra 1957 年登记结婚时的&quot;职业&quot;" loading="lazy">   <p class="video-caption">📷 Dijkstra 1957 年登记结婚时的&quot;职业&quot;<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2061" target="_blank" rel="noopener">回到原视频 (00:34:21)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_34_21.png" alt="Dijkstra 1957 年登记结婚时的&quot;职业&quot;" loading="lazy">   <p class="video-caption">📷 Dijkstra 1957 年登记结婚时的&quot;职业&quot;<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2061" target="_blank" rel="noopener">回到原视频 (00:34:21)</a></p> </div>
 
 <p>而且<strong>程序员还是一个非常年轻的职业</strong>：Dijkstra 在 1957 年登记结婚的时候要登记职业，而"程序员"不被承认为一个职业，最后还登记成了<strong>理论物理学家</strong>。</p>
 <h2 id="14-1968-boys-life">14. 1968 年的遐想：Boys' Life 与"未来的学校"</h2>
 <p><em>(参考时间: 34:43)</em></p>
 <p>在那个时候，客户已经对计算机或者说软件产生了<strong>非常过度的遐想</strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_34_45.png" alt="1968 年 Boys&#x27; Life 杂志里的&quot;未来学校&quot;" loading="lazy">   <p class="video-caption">📷 1968 年 Boys&#x27; Life 杂志里的&quot;未来学校&quot;<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2085" target="_blank" rel="noopener">回到原视频 (00:34:45)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_34_45.png" alt="1968 年 Boys&#x27; Life 杂志里的&quot;未来学校&quot;" loading="lazy">   <p class="video-caption">📷 1968 年 Boys&#x27; Life 杂志里的&quot;未来学校&quot;<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2085" target="_blank" rel="noopener">回到原视频 (00:34:45)</a></p> </div>
 
 <p>这是一张来自 <strong>1968 年杂志</strong>的图（讲者特意让 AI 找出来的）：<strong>Boys' Life</strong> 1968 年 9 月号，"未来的学校"——</p>
 <ul>
@@ -1012,12 +1043,12 @@ print(image)
 <p>"<strong>到今天都没有实现。</strong> 你们还在这里上两节课、每节课 50 分钟的这种课程。1968 年的时候，Boys' Life 9 月号就已经唱响了这件事情了。"</p>
 </blockquote>
 <p>所以这个 gap 就越来越大了。那个时候的一个客户，软件公司给他画了个大饼，他说"我要投 1000 万美元做一个什么跨时代的软件系统"，但他脑子里面是这样的东西；而你回到 1968 年的时候，<strong>程序员脑子里是什么？脑子里就是汇编，就是 goto。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_36_04.png" alt="客户脑中的未来 vs 程序员脑中的汇编" loading="lazy">   <p class="video-caption">📷 客户脑中的未来 vs 程序员脑中的汇编<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2164" target="_blank" rel="noopener">回到原视频 (00:36:04)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_36_04.png" alt="客户脑中的未来 vs 程序员脑中的汇编" loading="lazy">   <p class="video-caption">📷 客户脑中的未来 vs 程序员脑中的汇编<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2164" target="_blank" rel="noopener">回到原视频 (00:36:04)</a></p> </div>
 
 <p>那这个 gap 就毫无疑问是非常非常大的。</p>
 <h3 id="141-slides">14.1 插话：这份 slides 是怎么来的</h3>
 <p>讲者顺便解释了他的课件生产方式：<strong>"我的 slides 是 AI 生成的。"</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_35_01.png" alt="slides 里的两个中括号：讲者亲手写的内容" loading="lazy">   <p class="video-caption">📷 slides 里的两个中括号：讲者亲手写的内容<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2101" target="_blank" rel="noopener">回到原视频 (00:35:01)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_35_01.png" alt="slides 里的两个中括号：讲者亲手写的内容" loading="lazy">   <p class="video-caption">📷 slides 里的两个中括号：讲者亲手写的内容<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2101" target="_blank" rel="noopener">回到原视频 (00:35:01)</a></p> </div>
 
 <ul>
 <li>他在里面写了<strong>两个中括号</strong>，中括号里面的话是他教给 AI 的：AI 看到了就会把它 <strong>verbatim copy</strong> 进去（可能会修复一下他的 typo）；</li>
@@ -1055,7 +1086,7 @@ print(image)
 </table>
 <p><strong>软件是人类智慧的巅峰</strong>——这确实也是一个事实：像操作系统、编译器这些非常难的软件，你去学它都需要多年的专业积累，它很复杂。</p>
 <p>而且复杂到——<strong>甚至连制定 intent 的人都没有想好各种各样的 corner case 应该怎么样</strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_38_02.png" alt="选课系统的 corner case（AI 帮着 YY 出来的）" loading="lazy">   <p class="video-caption">📷 选课系统的 corner case（AI 帮着 YY 出来的）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2282" target="_blank" rel="noopener">回到原视频 (00:38:02)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_38_02.png" alt="选课系统的 corner case（AI 帮着 YY 出来的）" loading="lazy">   <p class="video-caption">📷 选课系统的 corner case（AI 帮着 YY 出来的）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2282" target="_blank" rel="noopener">回到原视频 (00:38:02)</a></p> </div>
 
 <p>比如他就想做一个<strong>选课系统</strong>：</p>
 <ul>
@@ -1070,7 +1101,7 @@ print(image)
 <h2 id="16">16. 软件危机：进度、成本、质量一起失控</h2>
 <p><em>(参考时间: 38:58)</em></p>
 <p>在那个时候，大家就发现了：<strong>进度、成本、质量是一起失控的。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_39_03.png" alt="进度、成本、质量一起失控" loading="lazy">   <p class="video-caption">📷 进度、成本、质量一起失控<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2343" target="_blank" rel="noopener">回到原视频 (00:39:03)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_39_03.png" alt="进度、成本、质量一起失控" loading="lazy">   <p class="video-caption">📷 进度、成本、质量一起失控<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2343" target="_blank" rel="noopener">回到原视频 (00:39:03)</a></p> </div>
 
 <ul>
 <li>开发进度不能预测；</li>
@@ -1081,7 +1112,7 @@ print(image)
 <h2 id="17-go-to-statement-considered-harmful1968">17. Go To Statement Considered Harmful（1968）</h2>
 <p><em>(参考时间: 39:15)</em></p>
 <p>比如 <strong>Dijkstra</strong>（图灵奖得主）那篇非常有意思的文章：<strong><em>Go To Statement Considered Harmful</em></strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_39_22.png" alt="Go To Statement Considered Harmful" loading="lazy">   <p class="video-caption">📷 Go To Statement Considered Harmful<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2362" target="_blank" rel="noopener">回到原视频 (00:39:22)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_39_22.png" alt="Go To Statement Considered Harmful" loading="lazy">   <p class="video-caption">📷 Go To Statement Considered Harmful<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2362" target="_blank" rel="noopener">回到原视频 (00:39:22)</a></p> </div>
 
 <p>大家都听说过 goto 是 harmful，<strong>但你们同时也看到 Linux 内核里面有好多 goto</strong>。这是 C 语言为数不多的、比较 idiomatic 的一个用法：</p>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">do_something</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1116,7 +1147,7 @@ print(image)
 <h2 id="18-the-humble-programmer1972nicely-factored-solutions">18. The Humble Programmer（1972）：nicely factored solutions</h2>
 <p><em>(参考时间: 41:41)</em></p>
 <p>1972 年，Dijkstra 得了图灵奖以后的 <strong>Turing Lecture</strong>：<strong><em>The Humble Programmer</em></strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_42_03.png" alt="The Humble Programmer（1972 图灵演讲）" loading="lazy">   <p class="video-caption">📷 The Humble Programmer（1972 图灵演讲）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2523" target="_blank" rel="noopener">回到原视频 (00:42:03)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_42_03.png" alt="The Humble Programmer（1972 图灵演讲）" loading="lazy">   <p class="video-caption">📷 The Humble Programmer（1972 图灵演讲）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2523" target="_blank" rel="noopener">回到原视频 (00:42:03)</a></p> </div>
 
 <blockquote>
 <p>"我觉得这就很好——现在我们可以直接去 digest 原始的文稿，在 AI 的帮助下直接阅读原始的文稿。"</p>
@@ -1128,7 +1159,7 @@ print(image)
 <li><strong>但是机器变强以后，你的软件的需求是不断膨胀的</strong>：机器越强，你承担的现实世界的 intent 越多；intent 越多，不确定性就越多；实现就会变得越复杂。</li>
 </ul>
 <h3 id="182-nicely-factored-solutions">18.2 nicely factored solutions</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_00_43_05.png" alt="nicely factored solutions：良好的分解" loading="lazy">   <p class="video-caption">📷 nicely factored solutions：良好的分解<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2585" target="_blank" rel="noopener">回到原视频 (00:43:05)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_43_05.png" alt="nicely factored solutions：良好的分解" loading="lazy">   <p class="video-caption">📷 nicely factored solutions：良好的分解<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2585" target="_blank" rel="noopener">回到原视频 (00:43:05)</a></p> </div>
 
 <p>他提了一些对软件的思考，比如 <strong>nicely factored solutions（良好的分解）</strong>：在你构造任何软件系统的时候都在不断地做这件事。</p>
 <blockquote>
@@ -1145,7 +1176,7 @@ print(image)
 <li><strong>1968 年</strong>有一个 <strong>NATO 软件工程会议</strong>（你们也可以直接去读原来的 summary）；</li>
 <li>差不多在那个时候，<strong>Hamilton 和她的团队提出了"软件工程"这样的概念</strong>。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_44_31.png" alt="载入史册的照片：Hamilton 与 Apollo 代码（1969）" loading="lazy">   <p class="video-caption">📷 载入史册的照片：Hamilton 与 Apollo 代码（1969）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2671" target="_blank" rel="noopener">回到原视频 (00:44:31)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_44_31.png" alt="载入史册的照片：Hamilton 与 Apollo 代码（1969）" loading="lazy">   <p class="video-caption">📷 载入史册的照片：Hamilton 与 Apollo 代码（1969）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2671" target="_blank" rel="noopener">回到原视频 (00:44:31)</a></p> </div>
 
 <p>"这是一个非常有标志性的照片，应该是载入史册的"——1969 年，Apollo 的代码：Margaret Hamilton 站在与她等身高的阿波罗导航计算机源码打印稿旁边。旁边那句话是：<strong>"经过不懈的排查错误，这位最初的软件工程师把宇航员送上了月球。"</strong></p>
 <blockquote>
@@ -1158,7 +1189,7 @@ print(image)
 <blockquote>
 <p><strong>她假设这个软件在任何时候、甚至违反假设的情况下，依然要能够工作——她才设计出了一个成功的软件。</strong></p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_00_46_28.png" alt="The never going to happen can happen" loading="lazy">   <p class="video-caption">📷 The never going to happen can happen<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2788" target="_blank" rel="noopener">回到原视频 (00:46:28)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_46_28.png" alt="The never going to happen can happen" loading="lazy">   <p class="video-caption">📷 The never going to happen can happen<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2788" target="_blank" rel="noopener">回到原视频 (00:46:28)</a></p> </div>
 
 <blockquote>
 <p><strong>The never going to happen can happen.</strong></p>
@@ -1170,7 +1201,7 @@ print(image)
 <li><strong>其实这就是软件工程的起点。</strong></li>
 </ul>
 <h3 id="201-11">20.1 阿波罗 11 号：警报响起时，下降仍在继续</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_00_47_17.png" alt="阿波罗 11 号下降时的警报与优先级 recovery" loading="lazy">   <p class="video-caption">📷 阿波罗 11 号下降时的警报与优先级 recovery<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2837" target="_blank" rel="noopener">回到原视频 (00:47:17)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_47_17.png" alt="阿波罗 11 号下降时的警报与优先级 recovery" loading="lazy">   <p class="video-caption">📷 阿波罗 11 号下降时的警报与优先级 recovery<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2837" target="_blank" rel="noopener">回到原视频 (00:47:17)</a></p> </div>
 
 <p>所以你看这里有一个"能工作"，还包括<strong>发生意外的时候</strong>：阿波罗 11 号登月下降的时候发生了警报，但这个软件因为有<strong>优先级</strong>和 <strong>recovery</strong> 机制，让关键的下降控制任务得以继续。</p>
 <blockquote>
@@ -1193,7 +1224,7 @@ print(image)
 <p><strong>Software engineering is the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software.</strong>
 ——即"工程化"地对待软件</p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_00_49_08.png" alt="IEEE 对软件工程的定义" loading="lazy">   <p class="video-caption">📷 IEEE 对软件工程的定义<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=2948" target="_blank" rel="noopener">回到原视频 (00:49:08)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_49_08.png" alt="IEEE 对软件工程的定义" loading="lazy">   <p class="video-caption">📷 IEEE 对软件工程的定义<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=2948" target="_blank" rel="noopener">回到原视频 (00:49:08)</a></p> </div>
 
 <p>它把软件变成这样一件事：<strong>你不再是一个个人英雄主义者。</strong></p>
 <ul>
@@ -1220,18 +1251,18 @@ print(image)
 <blockquote>
 <p><strong>Winston Royce, <em>Managing the Development of Large Software Systems</em>, 1970.</strong></p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_00_51_40.png" alt="Royce 1970：软件工程领域的开山之作" loading="lazy">   <p class="video-caption">📷 Royce 1970：软件工程领域的开山之作<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3100" target="_blank" rel="noopener">回到原视频 (00:51:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_51_40.png" alt="Royce 1970：软件工程领域的开山之作" loading="lazy">   <p class="video-caption">📷 Royce 1970：软件工程领域的开山之作<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3100" target="_blank" rel="noopener">回到原视频 (00:51:40)</a></p> </div>
 
 <h3 id="221">22.1 你们一定见过这张图</h3>
 <p>讲者现场开了浏览器，用百度搜索"瀑布模型"（"我就不打开秒懂百科了，这个有点搞笑"，然后放大一些）：</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_52_32.png" alt="百度搜索&quot;瀑布模型&quot;得到的经典图" loading="lazy">   <p class="video-caption">📷 百度搜索&quot;瀑布模型&quot;得到的经典图<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3152" target="_blank" rel="noopener">回到原视频 (00:52:32)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_52_32.png" alt="百度搜索&quot;瀑布模型&quot;得到的经典图" loading="lazy">   <p class="video-caption">📷 百度搜索&quot;瀑布模型&quot;得到的经典图<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3152" target="_blank" rel="noopener">回到原视频 (00:52:32)</a></p> </div>
 
 <blockquote>
 <p>"你们只要是 computer science 或者 software 相关的，一定在软件工程课上面见过这样的图：一个 <strong>waterfall model</strong>，从上到下。<strong>然后这个图来自哪里呢？这个图就来自 Royce 的这一篇经典文章。</strong>"</p>
 </blockquote>
 <h3 id="222-agent-paper">22.2 讲者的读文章方式：让 agent"入库这个 paper"</h3>
 <p>顺便，他展示了"我读文章的方式和你们读文章的方式有些不一样"：</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_53_06.png" alt="让 agent 入库这篇 paper，得到文字整理版" loading="lazy">   <p class="video-caption">📷 让 agent 入库这篇 paper，得到文字整理版<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3186" target="_blank" rel="noopener">回到原视频 (00:53:06)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_53_06.png" alt="让 agent 入库这篇 paper，得到文字整理版" loading="lazy">   <p class="video-caption">📷 让 agent 入库这篇 paper，得到文字整理版<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3186" target="_blank" rel="noopener">回到原视频 (00:53:06)</a></p> </div>
 
 <ul>
 <li>昨天备课的时候需要这篇文章，他就直接找到了这篇文章的链接，然后直接和他的 agent 说：<strong>"入库这个 paper。"</strong></li>
@@ -1246,7 +1277,7 @@ print(image)
 <h2 id="23">23. 瀑布为什么会失败：测试是链条上第一个物理事件</h2>
 <p><em>(参考时间: 56:15)</em></p>
 <p>如果你看到这，那这就是一个经典的瀑布模型：<strong>需求 → 系统需求 → 软件需求 → 分析 → 设计 → 代码 → 测试 → 上线/运维。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_55_30.png" alt="AI 的解读：被误读最严重的一篇" loading="lazy">   <p class="video-caption">📷 AI 的解读：被误读最严重的一篇<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3330" target="_blank" rel="noopener">回到原视频 (00:55:30)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_55_30.png" alt="AI 的解读：被误读最严重的一篇" loading="lazy">   <p class="video-caption">📷 AI 的解读：被误读最严重的一篇<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3330" target="_blank" rel="noopener">回到原视频 (00:55:30)</a></p> </div>
 
 <p>讲者让 AI 直接读这篇论文，AI 给出的第一句总结是：</p>
 <blockquote>
@@ -1262,7 +1293,7 @@ print(image)
 <blockquote>
 <p><strong>测试是整个链条上第一个"物理事件"。</strong></p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_00_57_46.png" alt="回溯与返工：漂移在测试时才爆炸" loading="lazy">   <p class="video-caption">📷 回溯与返工：漂移在测试时才爆炸<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3466" target="_blank" rel="noopener">回到原视频 (00:57:46)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_57_46.png" alt="回溯与返工：漂移在测试时才爆炸" loading="lazy">   <p class="video-caption">📷 回溯与返工：漂移在测试时才爆炸<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3466" target="_blank" rel="noopener">回到原视频 (00:57:46)</a></p> </div>
 
 <ul>
 <li>你在设计的时候，你有的只是<strong>报告</strong>；在 program 真正被写出来之前，<strong>它是不能运行的</strong>。这是一个 first principle。</li>
@@ -1290,7 +1321,7 @@ print(image)
 <h2 id="24-do-it-twice-pilot-system1970-mvp">24. Do it twice 与 pilot system：1970 年版的 MVP</h2>
 <p><em>(参考时间: 58:12)</em></p>
 <p>既然<strong>风险最终都在测试的地方爆炸</strong>，那所有补救的本质都是：<strong>把发现问题的时间点提前。</strong> 这是一个非常自然的想法。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_58_24.png" alt="Doing it twice / preliminary pilot program" loading="lazy">   <p class="video-caption">📷 Doing it twice / preliminary pilot program<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3504" target="_blank" rel="noopener">回到原视频 (00:58:24)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_58_24.png" alt="Doing it twice / preliminary pilot program" loading="lazy">   <p class="video-caption">📷 Doing it twice / preliminary pilot program<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3504" target="_blank" rel="noopener">回到原视频 (00:58:24)</a></p> </div>
 
 <p>于是 Royce 提出了那篇文章里一个非常非常经典的观点：</p>
 <blockquote>
@@ -1305,7 +1336,7 @@ print(image)
 <blockquote>
 <p>"然后你看这是什么？<strong>这就是 minimum viable product。</strong>"</p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_00_59_12.png" alt="Royce 在论文最后给出的软件开发模型" loading="lazy">   <p class="video-caption">📷 Royce 在论文最后给出的软件开发模型<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3552" target="_blank" rel="noopener">回到原视频 (00:59:12)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_59_12.png" alt="Royce 在论文最后给出的软件开发模型" loading="lazy">   <p class="video-caption">📷 Royce 在论文最后给出的软件开发模型<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3552" target="_blank" rel="noopener">回到原视频 (00:59:12)</a></p> </div>
 
 <p>论文的最后是他所设想的一个 <strong>software development model</strong>。</p>
 <blockquote>
@@ -1340,7 +1371,7 @@ print(image)
 <p>"<strong>但是在 AI 的时代，AI 是摧毁性的。</strong> 你可能在里面投入了百万、千万甚至上亿的人民币，但最后都是一个模型就把你的轮子给碾掉了——一个可能是 DeepSeek flash 这样的模型，刚才就在帮我。你有任何的问题，我都可以直接问它。"</p>
 </blockquote>
 <h3 id="254">25.4 现场演示：追问"误读的链条"</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_01_03_07.png" alt="现场让 AI 解释瀑布模型是怎么被误读的" loading="lazy">   <p class="video-caption">📷 现场让 AI 解释瀑布模型是怎么被误读的<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=3787" target="_blank" rel="noopener">回到原视频 (01:03:07)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_03_07.png" alt="现场让 AI 解释瀑布模型是怎么被误读的" loading="lazy">   <p class="video-caption">📷 现场让 AI 解释瀑布模型是怎么被误读的<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=3787" target="_blank" rel="noopener">回到原视频 (01:03:07)</a></p> </div>
 
 <p>比如你可以直接问它：<strong>"解释一下这个瀑布模型在软件工程里到底是怎么被误读的。"</strong></p>
 <ul>
@@ -1395,14 +1426,14 @@ print(image)
 <p>"那我是怎么理解这个 Royce 的 pilot 模型的呢？因为我是一个 computer science 的人。"</p>
 </blockquote>
 <p>他让 AI 往前翻一点（论文的那一节），然后说：<strong>我把 Royce 的模型理解成一种 data dependency，而且修改是有代价的。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_09_32.png" alt="把瀑布模型看成 data dependency graph" loading="lazy">   <p class="video-caption">📷 把瀑布模型看成 data dependency graph<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=4172" target="_blank" rel="noopener">回到原视频 (01:09:32)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_09_32.png" alt="把瀑布模型看成 data dependency graph" loading="lazy">   <p class="video-caption">📷 把瀑布模型看成 data dependency graph<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=4172" target="_blank" rel="noopener">回到原视频 (01:09:32)</a></p> </div>
 
 <ul>
 <li>瀑布模型说：从需求分析 → 系统设计 → 系统实现 → 测试验证 → 交付维护。<strong>你可以把每一个过程都想象成一个 program</strong>——就是把人想象成程序（"人和程序就是等价的：我的人脑就是神经网络"）。</li>
 <li>而且我可以做 <strong>chain of thought</strong>：我先学会了语言、学会了说话；你们在内心——我不知道你们是怎么样的，至少我自己在想问题的时候，我还是会对齐到语言上：我哪怕不说话，我依然会说"OK 我要这样，这样会有什么样的后果"——<strong>我还是用语言来对齐我脑内的这个思维链的思考</strong>。所以 CoT 是一个我觉得很有意思的机制。</li>
 <li>如果把这些过程和它们产生的 <strong>artifact</strong> 连起来，那就是一个 <strong>data dependency graph</strong>，它是一个<strong>有向无环图（DAG）</strong>。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_01_10_36.png" alt="需求点 → 设计 → 实现 → 测试：关联会传递" loading="lazy">   <p class="video-caption">📷 需求点 → 设计 → 实现 → 测试：关联会传递<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=4236" target="_blank" rel="noopener">回到原视频 (01:10:36)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_10_36.png" alt="需求点 → 设计 → 实现 → 测试：关联会传递" loading="lazy">   <p class="video-caption">📷 需求点 → 设计 → 实现 → 测试：关联会传递<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=4236" target="_blank" rel="noopener">回到原视频 (01:10:36)</a></p> </div>
 
 <p>稍微展开一点：</p>
 <ul>
@@ -1441,7 +1472,7 @@ print(image)
 <li>而是我们从一个**宽度优先（BFS）**的方式开始——这是一个用 BFS 的方式构建软件：先做第一层，再做第二层，再做第三层；</li>
 <li>然后我们变成一个 <strong>DFS</strong>——<strong>这不就是敏捷开发吗？</strong></li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_01_12_48.png" alt="BFS 一次性铺开 vs DFS 敏捷迭代" loading="lazy">   <p class="video-caption">📷 BFS 一次性铺开 vs DFS 敏捷迭代<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=4368" target="_blank" rel="noopener">回到原视频 (01:12:48)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_12_48.png" alt="BFS 一次性铺开 vs DFS 敏捷迭代" loading="lazy">   <p class="video-caption">📷 BFS 一次性铺开 vs DFS 敏捷迭代<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=4368" target="_blank" rel="noopener">回到原视频 (01:12:48)</a></p> </div>
 
 <p>先做一个 <strong>minimal viable product</strong>，把一些重要的、优先级最高的 dependency 流程走通；走通了以后，再不断地向右扩展——一个 DFS、一个迭代。</p>
 <blockquote>
@@ -1488,14 +1519,14 @@ print(image)
 <h2 id="27">27. 软件工程变成了什么：为每个阶段创建方法与工具</h2>
 <p><em>(参考时间: 01:15:30)</em></p>
 <p>那么这是软件工程的（起点）——<strong>相当于我觉得这个有点像起点了</strong>：你学软件工程的 first principle 是"软件到底是什么"。你当然可以用定义说它是<strong>代码和数据</strong>，但当你从这个视角看的时候，你就能继续往后推出更多的东西。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_15_36.png" alt="经历几十年发展，软件工程变成了什么" loading="lazy">   <p class="video-caption">📷 经历几十年发展，软件工程变成了什么<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=4536" target="_blank" rel="noopener">回到原视频 (01:15:36)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_15_36.png" alt="经历几十年发展，软件工程变成了什么" loading="lazy">   <p class="video-caption">📷 经历几十年发展，软件工程变成了什么<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=4536" target="_blank" rel="noopener">回到原视频 (01:15:36)</a></p> </div>
 
 <p>那么在现在、经历了几十年的发展，<strong>软件工程变成什么呢？</strong></p>
 <blockquote>
 <p>为了解决这里的问题，它<strong>为每一个阶段都创建了方法和工具</strong>；然而这些方法和工具，可以减少你<strong>返工</strong>的概率。</p>
 </blockquote>
 <h3 id="271-checklist">27.1 checklist：一个"有人文关怀"的工具</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_01_16_00.png" alt="设计阶段的 checklist（有 ISO 标准）" loading="lazy">   <p class="video-caption">📷 设计阶段的 checklist（有 ISO 标准）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=4560" target="_blank" rel="noopener">回到原视频 (01:16:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_16_00.png" alt="设计阶段的 checklist（有 ISO 标准）" loading="lazy">   <p class="video-caption">📷 设计阶段的 checklist（有 ISO 标准）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=4560" target="_blank" rel="noopener">回到原视频 (01:16:00)</a></p> </div>
 
 <p>（讲者问了下有没有软件学院的同学：你们学软工课的时候，<strong>在设计阶段它应该是有 ISO 标准的</strong>——"但我对这个印象已经不深了，因为我不是做这方面软件工程的。"）</p>
 <ul>
@@ -1526,7 +1557,7 @@ print(image)
 </blockquote>
 <h2 id="28-checklist-dsl">28. 语言的阶梯：从 checklist 到 DSL 再到编程语言</h2>
 <p><em>(参考时间: 01:18:44)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_18_51.png" alt="不同阶段需要不同的语言" loading="lazy">   <p class="video-caption">📷 不同阶段需要不同的语言<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=4731" target="_blank" rel="noopener">回到原视频 (01:18:51)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_18_51.png" alt="不同阶段需要不同的语言" loading="lazy">   <p class="video-caption">📷 不同阶段需要不同的语言<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=4731" target="_blank" rel="noopener">回到原视频 (01:18:51)</a></p> </div>
 
 <p>还有意思的是你会发现：所谓软件工程，为了在每一个阶段创建方法学和工具，<strong>它就需要在不同的阶段用不同的语言。</strong></p>
 <ul>
@@ -1556,7 +1587,7 @@ print(image)
 <li>它已经是介于自然和形式化之间的——<strong>它是有一定的语义的</strong>；</li>
 <li>这个语义虽然是由人来检查的，但<strong>人对"勾"和"叉"的对齐，就比我直接写一个文档的对齐要来得更 formal 一点</strong>。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_01_21_30.png" alt="formal 程度：从设计阶段往下越来越 formal" loading="lazy">   <p class="video-caption">📷 formal 程度：从设计阶段往下越来越 formal<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=4890" target="_blank" rel="noopener">回到原视频 (01:21:30)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_21_30.png" alt="formal 程度：从设计阶段往下越来越 formal" loading="lazy">   <p class="video-caption">📷 formal 程度：从设计阶段往下越来越 formal<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=4890" target="_blank" rel="noopener">回到原视频 (01:21:30)</a></p> </div>
 
 <blockquote>
 <p>"所以你看它这个 formal 的程度——就是它有确定性语义的程度——是<strong>从设计的阶段到下面越来越 formal 的</strong>。这也迎合了从 intent 到 spec 到 implementation 之间这个 gap 的解决。<strong>所以你就开始理解软件工程这个学科了。</strong>"</p>
@@ -1597,7 +1628,7 @@ print(image)
 <li>然后在管理团队的过程中形成的<strong>管理学的经验</strong>，软工人也可以学。</li>
 </ul>
 <h3 id="302-quickcheck">30.2 QuickCheck：让人描述性质，由工具生成输入</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_01_24_15.png" alt="QuickCheck：property-based testing 的开山鼻祖之一" loading="lazy">   <p class="video-caption">📷 QuickCheck：property-based testing 的开山鼻祖之一<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=5055" target="_blank" rel="noopener">回到原视频 (01:24:15)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_24_15.png" alt="QuickCheck：property-based testing 的开山鼻祖之一" loading="lazy">   <p class="video-caption">📷 QuickCheck：property-based testing 的开山鼻祖之一<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=5055" target="_blank" rel="noopener">回到原视频 (01:24:15)</a></p> </div>
 
 <p>还有各种——比如在测试上面也有很多经典的工作，比如说 <strong>QuickCheck</strong>，基本上可算是我们整个测试领域的<strong>开山鼻祖之一</strong>：</p>
 <blockquote>
@@ -1615,7 +1646,7 @@ print(image)
 </blockquote>
 <p><strong>你现在做的软件就是这样的</strong>：你写一份代码，你永远不知道它对不对；但是如果你做了测试、你观察过它的结果，你对它的信心就会多一点。<strong>当你独立做的质量保障做得越多，你对它的信心越大</strong>——除非是你最终写了一个形式化的证明，那你的信心可能是更大的。</p>
 <h3 id="303-traceability-data-dependency-graph">30.3 traceability：把 data dependency graph 显式地建出来</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_01_25_29.png" alt="需求追踪矩阵（traceability matrix）" loading="lazy">   <p class="video-caption">📷 需求追踪矩阵（traceability matrix）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=5129" target="_blank" rel="noopener">回到原视频 (01:25:29)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_25_29.png" alt="需求追踪矩阵（traceability matrix）" loading="lazy">   <p class="video-caption">📷 需求追踪矩阵（traceability matrix）<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=5129" target="_blank" rel="noopener">回到原视频 (01:25:29)</a></p> </div>
 
 <p>然后再比如说这个<strong>需求追踪矩阵</strong>。前面课上讲过一个概念叫 <strong>traceability</strong>，这是软件里面很重要的一个概念。</p>
 <p><strong>traceability 做的是什么呢？就是把那个 data dependency graph 里面的（关联显式化）——以前是没有的。</strong></p>
@@ -1655,7 +1686,7 @@ print(image)
 <p><em>(参考时间: 01:28:11)</em></p>
 <p>所以在这个里面，就诞生过很多很多好玩的东西。比如说 <strong>design by contract</strong>（面向契约的编程）。</p>
 <h3 id="311-eiffel-1986-hoare">31.1 Eiffel（约 1986）：把 Hoare 三元组写进代码</h3>
-<div class="video-card screenshot-card">   <img src="images/shot_01_28_26.png" alt="Eiffel：把 Hoare 三元组直接写到代码里" loading="lazy">   <p class="video-caption">📷 Eiffel：把 Hoare 三元组直接写到代码里<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=5306" target="_blank" rel="noopener">回到原视频 (01:28:26)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_28_26.png" alt="Eiffel：把 Hoare 三元组直接写到代码里" loading="lazy">   <p class="video-caption">📷 Eiffel：把 Hoare 三元组直接写到代码里<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=5306" target="_blank" rel="noopener">回到原视频 (01:28:26)</a></p> </div>
 
 <p>这里有一篇文章，讲者就不打开看了：<strong>Eiffel</strong> 这个语言，应该是 <strong>1986 年</strong>左右——他说"我要把这个 <strong>Hoare 三元组</strong>直接写到代码里"。你看这样一段上古语法就知道了：它叫 <code>feature</code> / <code>function</code>，然后它那个赋值还有 <code>:=</code>（冒号等于）。当然这一路也沿袭下来，有很多语言也采用了这条线。</p>
 <div class="highlight"><pre><span></span><code><span class="n">withdraw</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="p">:</span><span class="w"> </span><span class="nc">INTEGER</span><span class="p">)</span><span class="w"> </span><span class="n">is</span>
@@ -1696,7 +1727,7 @@ print(image)
 <li><strong>我们只剩下这个 gap</strong>：只有"是我没有想清楚、我没有说清楚"。<strong>一旦我想清楚、说清楚，可能真的就都能解决了。</strong></li>
 </ul>
 <p>因为你看像 Eiffel，它催生了很多现在的项目，比如 <strong>Dafny、Verus</strong> 这些形式化验证的工具。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_30_45.png" alt="Dafny / Verus：形式化验证工具" loading="lazy">   <p class="video-caption">📷 Dafny / Verus：形式化验证工具<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=5445" target="_blank" rel="noopener">回到原视频 (01:30:45)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_30_45.png" alt="Dafny / Verus：形式化验证工具" loading="lazy">   <p class="video-caption">📷 Dafny / Verus：形式化验证工具<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=5445" target="_blank" rel="noopener">回到原视频 (01:30:45)</a></p> </div>
 
 <blockquote>
 <p>"大家的梦想都是：我如果写一个这样的程序，<strong>我可以自动地证明我的函数在前置条件满足的时候，后置条件就会满足</strong>——无论我写什么就能证明。而且我还要证明整个系统：把所有的前置条件、后置条件连起来，它就能够满足我的 <strong>intent</strong>。"</p>
@@ -1715,7 +1746,7 @@ print(image)
 <h2 id="32-uml">32. UML：对齐语义的野心，与它为什么"死了"</h2>
 <p><em>(参考时间: 01:32:29)</em></p>
 <p>然后在这个过程当中，有一个<strong>集大成者</strong>叫 <strong>UML</strong>——大家绕不过去的一个名字：<strong>Unified Modeling Language（统一建模语言）</strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_32_30.png" alt="UML：统一整个面向对象世界的中间语言" loading="lazy">   <p class="video-caption">📷 UML：统一整个面向对象世界的中间语言<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=5550" target="_blank" rel="noopener">回到原视频 (01:32:30)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_32_30.png" alt="UML：统一整个面向对象世界的中间语言" loading="lazy">   <p class="video-caption">📷 UML：统一整个面向对象世界的中间语言<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=5550" target="_blank" rel="noopener">回到原视频 (01:32:30)</a></p> </div>
 
 <p>它的想法也很简单：既然这个世界这么复杂，<strong>在不同的层次上要用不同的语言</strong>——</p>
 <ul>
@@ -1752,7 +1783,7 @@ print(image)
 <h2 id="33-ai-796-uml-spec">33. 用 AI 备课：796 页 UML spec 与教育平权的算力问题</h2>
 <p><em>(参考时间: 01:36:02)</em></p>
 <p>讲者也特意重温，让 AI 帮他重读了一下这个（UML 规范）：</p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_36_14.png" alt="一个 700 多页的 UML spec 文档" loading="lazy">   <p class="video-caption">📷 一个 700 多页的 UML spec 文档<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=5774" target="_blank" rel="noopener">回到原视频 (01:36:14)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_36_14.png" alt="一个 700 多页的 UML spec 文档" loading="lazy">   <p class="video-caption">📷 一个 700 多页的 UML spec 文档<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=5774" target="_blank" rel="noopener">回到原视频 (01:36:14)</a></p> </div>
 
 <blockquote>
 <p>"<strong>这个就比较恐怖了：一个 700 页的文档。</strong> 你看到我的工具还是可以的——我特别做了这个可以 scale 长文档（几千页的文档也没有问题）；这个就跟 PDF 是差不多的，还是有接近的体验的。"</p>
@@ -1787,7 +1818,7 @@ print(image)
 <h2 id="34-intention">34. 结语：哪些 intention 必须定死，哪些留白</h2>
 <p><em>(参考时间: 01:39:19)</em></p>
 <p>这是 UML 它总结的一些东西。但一句话：</p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_39_23.png" alt="796 页的 spec，从头到尾回答一个问题" loading="lazy">   <p class="video-caption">📷 796 页的 spec，从头到尾回答一个问题<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8/?t=5963" target="_blank" rel="noopener">回到原视频 (01:39:23)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_39_23.png" alt="796 页的 spec，从头到尾回答一个问题" loading="lazy">   <p class="video-caption">📷 796 页的 spec，从头到尾回答一个问题<br><a href="https://www.bilibili.com/video/BV1Nyeq6qEt8?t=5963" target="_blank" rel="noopener">回到原视频 (01:39:23)</a></p> </div>
 
 <blockquote>
 <p><strong>796 页的 spec，从头到尾回答一个问题：哪些 intention 必须定死，哪些留白。</strong></p>
@@ -1812,7 +1843,8 @@ print(image)
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            mermaid.initialize({ startOnLoad: false, theme: 'default' });
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
 
             // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
             const codeNodes = document.querySelectorAll('pre code, .highlight code');

@@ -7,24 +7,55 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
         /* ── 基础重置 ── */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            color-scheme: light;
+            color-scheme: light dark;
             --bg-primary: #f7f7f8;
             --bg-secondary: #ffffff;
             --bg-card: #eef0f3;
             --bg-code: #f2f3f5;
             --text-primary: #1f2328;
+            --text-strong: #0f172a;
             --text-secondary: #57606a;
             --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
             --accent: #2563eb;
             --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
             --border: #d9dce1;
             --border-subtle: #e7e9ec;
             --radius: 12px;
             --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
         }
 
         html {
@@ -32,7 +63,7 @@
         }
 
         body {
-            font-family: 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.8;
@@ -82,7 +113,7 @@
             font-size: 2.2em;
             font-weight: 700;
             margin: 0 0 12px;
-            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            background: var(--heading-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -112,7 +143,7 @@
         }
 
         strong {
-            color: #0f172a;
+            color: var(--text-strong);
             font-weight: 600;
         }
 
@@ -196,12 +227,12 @@
 
         /* ── 代码 ── */
         code {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
             background: var(--bg-code);
             padding: 2px 7px;
             border-radius: 5px;
             font-size: 0.88em;
-            color: #6d28d9;
+            color: var(--code-text);
         }
 
         pre {
@@ -231,7 +262,7 @@
         }
         .video-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12);
+            box-shadow: var(--shadow-hover);
         }
 
         .video-wrapper {
@@ -286,7 +317,7 @@
         }
         .lightbox-caption {
             position: absolute; bottom: 14px; left: 0; right: 0;
-            text-align: center; color: var(--text-secondary); font-size: 0.85em;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
         }
 
         /* ── 顶部信息栏 ── */
@@ -425,14 +456,14 @@
 <hr />
 <h2 id="1">1. 需求：当软件工程的概念每半年被重新发明一次</h2>
 <p><em>(参考时间: 00:00)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_00_20.png" alt="Review &amp; Comments：软件工程、项目管理与需求架构的回顾" loading="lazy">   <p class="video-caption">📷 Review &amp; Comments：软件工程、项目管理与需求架构的回顾<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_00_20.png" alt="Review &amp; Comments：软件工程、项目管理与需求架构的回顾" loading="lazy">   <p class="video-caption">📷 Review &amp; Comments：软件工程、项目管理与需求架构的回顾<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p> </div>
 
 <p>软件工程、项目、项目管理——这些概念讲者说他已经讲过一万遍，不再重复。但正因为它们如此基础，<strong>在今天的 Agent-native 时代，它们一直在被重新更新</strong>。</p>
 <p>就在上周，Anthropic 说"git 已经不够用了"。讲者提醒大家：这不是意外——在这门课一开始讲版本管理时他就说过，<strong>我们确实会有一天遇到 git 不够用的情况。</strong></p>
 <p>原因很自然。上学的时候，你自己就是一个 <strong>single thread agent</strong>：学 C++、学 Python、学 JavaScript，然后写自己的项目。而当你拥有 Agent 之后，<strong>你立刻拥有了一家现代公司的架构</strong>。</p>
 <h3 id="11-cto">1.1 你现在是一个 CTO</h3>
 <p><em>(参考时间: 00:00:41)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_01_40.png" alt="Review &amp; Comments：Agent-Native 开发与需求/架构中的两类复杂性" loading="lazy">   <p class="video-caption">📷 Review &amp; Comments：Agent-Native 开发与需求/架构中的两类复杂性<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=100" target="_blank" rel="noopener">回到原视频 (00:01:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_01_40.png" alt="Review &amp; Comments：Agent-Native 开发与需求/架构中的两类复杂性" loading="lazy">   <p class="video-caption">📷 Review &amp; Comments：Agent-Native 开发与需求/架构中的两类复杂性<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=100" target="_blank" rel="noopener">回到原视频 (00:01:40)</a></p> </div>
 
 <p>在这个架构里：</p>
 <ul>
@@ -476,7 +507,7 @@
 <p>"我们应该怎么设计这个版本控制？"讲者说，<strong>你慢慢会从组织架构上找到答案</strong>。而毫无疑问的是：<strong>世界正在朝这个方向推进。</strong></p>
 <h3 id="13-150-mini-agent">1.3 从 150 行 mini agent 出发</h3>
 <p><em>(参考时间: 00:03:10)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_03_40.png" alt="OMDSh 北京线下聚会现场：DeepSeek Harness 插件交流" loading="lazy">   <p class="video-caption">📷 OMDSh 北京线下聚会现场：DeepSeek Harness 插件交流<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=220" target="_blank" rel="noopener">回到原视频 (00:03:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_03_40.png" alt="OMDSh 北京线下聚会现场：DeepSeek Harness 插件交流" loading="lazy">   <p class="video-caption">📷 OMDSh 北京线下聚会现场：DeepSeek Harness 插件交流<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=220" target="_blank" rel="noopener">回到原视频 (00:03:40)</a></p> </div>
 
 <p>概念讲得差不多了，就该回到具体项目上：<strong>如果你真的要设计一个产品，整个流程会是什么样？</strong></p>
 <p>要选一个 Agent-native 时代的产品来做样本，他选了 <strong>DeepSeek Harness</strong>（讲者简称 DSH；字幕里也常写作"DPC Harness"，本书统一为 DeepSeek Harness）。他前两天刚在北京参加了他们的一次线下聚会，现场很多同学和他面前的听众差不多大：<strong>他们可能没写过很多代码、没经历过"古法编程"时代，是直接对着 web 许愿式编程的一代</strong>。讲者的判断是：他们经过几年成长，很可能会成为非常核心的开发者——所以值得讲一讲，<strong>如果从零开始构建一个 Agent Harness，你会遇到什么样的问题。</strong></p>
@@ -489,7 +520,7 @@
 <p>他还观察到一件事：<strong>以前（Pre-LLM 时代）你想运行一个比较复杂的开源软件并真的动手改它，都非常困难</strong>；而现在他完全是"许愿式运行"——从部署到外部的东西，全都是一句话许愿："我知道这个项目可以被编译，那么 OK，让它去做。"</p>
 <h3 id="14-trivial-3d">1.4 一个不 trivial 的任务：把仙林校区建成 3D</h3>
 <p><em>(参考时间: 00:06:36)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_06_20.png" alt="Agent Harness 的需求：150 行 mini agent 与&quot;一个相对真实的三维校园&quot;" loading="lazy">   <p class="video-caption">📷 Agent Harness 的需求：150 行 mini agent 与&quot;一个相对真实的三维校园&quot;<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_06_20.png" alt="Agent Harness 的需求：150 行 mini agent 与&quot;一个相对真实的三维校园&quot;" loading="lazy">   <p class="video-caption">📷 Agent Harness 的需求：150 行 mini agent 与&quot;一个相对真实的三维校园&quot;<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p> </div>
 
 <p>所有 Agent Harness 几乎都遵循同一个循环，因为大模型推理本质是<strong>一问一答</strong>：无论返回的是工具调用还是别的什么，都是一问一答。上一讲的 mini agent 就是这个循环。</p>
 <p><strong>这个 mini agent 能用吗？能用。</strong> 讲者周日坐高铁时突发奇想：既然要讲 Agent Harness，能不能让这个 agent 做一个<strong>真正不 trivial 的任务</strong>？他给了一句话——</p>
@@ -504,7 +535,7 @@
 </ul>
 <p>这类问题怎么修？<strong>给它更多提示词</strong>：把每一块区域单独划定出来，仔细思考这块区域的功能应该是什么样，再做精确建模——代价是<strong>十倍 token</strong>，换来一个更好的版本。</p>
 <p>讲者也点出了网上那些"图形能力很强"的演示是怎么来的：<strong>它们都是在还不错的基座上，用 skills 不停追着让它一遍一遍验证，靠烧 token 变好的</strong>。而有了三维模型这个 starting point，你就可以去做很多人的梦想——<strong>一个"南大版 GTA"</strong>：你知道哪儿可以走人、哪儿可以蹲点，就可以构建游戏逻辑。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_07_40.png" alt="让 150 行 mini agent 生成的仙林校区三维模型（比例与部分建模有明显偏差）" loading="lazy">   <p class="video-caption">📷 让 150 行 mini agent 生成的仙林校区三维模型（比例与部分建模有明显偏差）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=460" target="_blank" rel="noopener">回到原视频 (00:07:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_07_40.png" alt="让 150 行 mini agent 生成的仙林校区三维模型（比例与部分建模有明显偏差）" loading="lazy">   <p class="video-caption">📷 让 150 行 mini agent 生成的仙林校区三维模型（比例与部分建模有明显偏差）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=460" target="_blank" rel="noopener">回到原视频 (00:07:40)</a></p> </div>
 
 <h3 id="15">1.5 为什么它不能是产品：一个被断网打断的下午</h3>
 <p><em>(参考时间: 00:10:21)</em></p>
@@ -537,12 +568,12 @@
 <li>它必须告诉你"网络中断了"；</li>
 <li>并且必须承认：<strong>这个订单处在一个"我不知道"的状态</strong>——可能下成功了，也可能下失败了，但因为它和服务端缺少同步，<strong>它自己无法决定自己是什么状态</strong>。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_14_00.png" alt="API 中断，应该怎么办？执行结果未知：没收到结果，不等于没有执行" loading="lazy">   <p class="video-caption">📷 API 中断，应该怎么办？执行结果未知：没收到结果，不等于没有执行<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_14_00.png" alt="API 中断，应该怎么办？执行结果未知：没收到结果，不等于没有执行" loading="lazy">   <p class="video-caption">📷 API 中断，应该怎么办？执行结果未知：没收到结果，不等于没有执行<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p> </div>
 
 <p>讲者说，这就是软件系统设计里那些<strong>无法回避的 essential complexity</strong>。</p>
 <h3 id="16-mvp">1.6 从一个 MVP 到一个产品：需求是这样膨胀的</h3>
 <p><em>(参考时间: 00:14:35)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_14_40.png" alt="需求可太多了：围绕 Agent 的能力，以及一份办公 Agent 的需求规格说明书" loading="lazy">   <p class="video-caption">📷 需求可太多了：围绕 Agent 的能力，以及一份办公 Agent 的需求规格说明书<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=880" target="_blank" rel="noopener">回到原视频 (00:14:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_14_40.png" alt="需求可太多了：围绕 Agent 的能力，以及一份办公 Agent 的需求规格说明书" loading="lazy">   <p class="video-caption">📷 需求可太多了：围绕 Agent 的能力，以及一份办公 Agent 的需求规格说明书<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=880" target="_blank" rel="noopener">回到原视频 (00:14:40)</a></p> </div>
 
 <p>从 150 行的 agent 到一个产品，你需要面对的东西一下子变多了：</p>
 <ul>
@@ -564,15 +595,15 @@
 <p><strong>做一个产品，和做一个 MVP，是不一样的。</strong></p>
 </blockquote>
 <p>但 <strong>MVP 可以帮助你看到产品真正的需求</strong>：在使用 MVP 的过程中，你的假设会不断被 validate。他那个 mini agent 就做了一个不切实际的假设——<strong>网络稳定、API 稳定</strong>；这个假设不成立之后，<strong>你的需求就相应膨胀了</strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_15_40.png" alt="AI 扮演产品经理：从用例到功能性与非功能性需求的完整清单" loading="lazy">   <p class="video-caption">📷 AI 扮演产品经理：从用例到功能性与非功能性需求的完整清单<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=940" target="_blank" rel="noopener">回到原视频 (00:15:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_15_40.png" alt="AI 扮演产品经理：从用例到功能性与非功能性需求的完整清单" loading="lazy">   <p class="video-caption">📷 AI 扮演产品经理：从用例到功能性与非功能性需求的完整清单<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=940" target="_blank" rel="noopener">回到原视频 (00:15:40)</a></p> </div>
 
-<div class="video-card screenshot-card">   <img src="images/shot_00_17_40.png" alt="一个小循环，被真实世界包围" loading="lazy">   <p class="video-caption">📷 一个小循环，被真实世界包围<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=1060" target="_blank" rel="noopener">回到原视频 (00:17:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_17_40.png" alt="一个小循环，被真实世界包围" loading="lazy">   <p class="video-caption">📷 一个小循环，被真实世界包围<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=1060" target="_blank" rel="noopener">回到原视频 (00:17:40)</a></p> </div>
 
-<div class="video-card screenshot-card">   <img src="images/shot_00_19_20.png" alt="需求改变之后：大厂疯狂拉通对齐，dsh-bot 秒发" loading="lazy">   <p class="video-caption">📷 需求改变之后：大厂疯狂拉通对齐，dsh-bot 秒发<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=1160" target="_blank" rel="noopener">回到原视频 (00:19:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_19_20.png" alt="需求改变之后：大厂疯狂拉通对齐，dsh-bot 秒发" loading="lazy">   <p class="video-caption">📷 需求改变之后：大厂疯狂拉通对齐，dsh-bot 秒发<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=1160" target="_blank" rel="noopener">回到原视频 (00:19:20)</a></p> </div>
 
 <h3 id="17-grok-bot">1.7 真正的挑战：需求改变（Grok Bot 时刻）</h3>
 <p><em>(参考时间: 00:17:55)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_18_00.png" alt="Agent Harness：需求的改变——Grok Bot 火了，之前的需求全崩了" loading="lazy">   <p class="video-caption">📷 Agent Harness：需求的改变——Grok Bot 火了，之前的需求全崩了<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_18_00.png" alt="Agent Harness：需求的改变——Grok Bot 火了，之前的需求全崩了" loading="lazy">   <p class="video-caption">📷 Agent Harness：需求的改变——Grok Bot 火了，之前的需求全崩了<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p> </div>
 
 <p>假设你已经写了一份非常详尽的办公场景需求报告，<strong>带着 AI 写了 50 万行代码并且已经上线</strong>——然后突然有一天，"Grok Bot"式的交互火了。</p>
 <p>（<strong>编者说明</strong>：课堂上这个词的读音在字幕里出现为 GROWBOT / GROUBT / grab bot 等多种写法，本书统一写作 "Grok Bot"，拼写以视频为准。）</p>
@@ -594,11 +625,11 @@
 <p><strong>相比之下，另一条路线是"光速复刻"。</strong> 讲者展示了在 DeepSeek Harness 上出现的 "dsh bot"：不止一个人很快 release 了它——它可以设置多个 bot、可以拉群（群里甚至有一个很像群的图标），可以聊天，<strong>像素级复刻</strong>；而且在这个基础上<strong>你还可以补齐它没有的功能</strong>。</p>
 <p>他举了自己作为程序员的不满：Grok Bot 面向普通人，所以<strong>不开放任何编辑配置与提示词的权限</strong>；但对一个程序员来说，他就是想把那个 <code>configure.yaml</code> 拿出来改一下，或者把提示词拿出来改一下——<strong>"因为我懂得怎么改提示词，而 99% 的人不知道怎么跟模型对话。"</strong></p>
 <p>还有更"离谱"的脑洞：把左侧的列表结构改成一棵<strong>代表部门的树</strong>，右侧不再聊天而压缩成一个小窗口——"让你有当老板的沉浸感和体验感，提供一点情绪价值"。讲者强调：<strong>这种需求马上就会有人去 web 出来。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_20_30.png" alt="&quot;dsh bot&quot;式的像素级复刻：多 bot、群聊、可继续加功能" loading="lazy">   <p class="video-caption">📷 &quot;dsh bot&quot;式的像素级复刻：多 bot、群聊、可继续加功能<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=1230" target="_blank" rel="noopener">回到原视频 (00:20:30)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_20_30.png" alt="&quot;dsh bot&quot;式的像素级复刻：多 bot、群聊、可继续加功能" loading="lazy">   <p class="video-caption">📷 &quot;dsh bot&quot;式的像素级复刻：多 bot、群聊、可继续加功能<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=1230" target="_blank" rel="noopener">回到原视频 (00:20:30)</a></p> </div>
 
 <h3 id="18-2026-06-10-2300">1.8 时间倒回 2026-06-10 23:00</h3>
 <p><em>(参考时间: 00:22:10)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_22_20.png" alt="回到 2026 年 6 月 10 日 22:57：一个神秘的项目启动了" loading="lazy">   <p class="video-caption">📷 回到 2026 年 6 月 10 日 22:57：一个神秘的项目启动了<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=1340" target="_blank" rel="noopener">回到原视频 (00:22:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_22_20.png" alt="回到 2026 年 6 月 10 日 22:57：一个神秘的项目启动了" loading="lazy">   <p class="video-caption">📷 回到 2026 年 6 月 10 日 22:57：一个神秘的项目启动了<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=1340" target="_blank" rel="noopener">回到原视频 (00:22:20)</a></p> </div>
 
 <p>为什么讲这个故事？把时间倒回 <strong>2026 年 6 月 10 日</strong>——那还是大家已经意识到 <strong>coding agent 要变天</strong>的时候。当时主流产品有 Claude Code、open code，还有字节系的一些产品，以及（字幕作 "cold body" 的）另一款产品；讲者也是后来才知道，<strong>它和 Work Buddy 类产品共享了一整套 agent 层的编排底层架构</strong>。</p>
 <p>就在那个晚上 23:00——"谁说 DeepSeek 不加班的"——<strong>一个神秘的项目启动了，里面什么也没有，就是一个空仓库。</strong></p>
@@ -611,7 +642,7 @@
 <hr />
 <h2 id="2">2. 架构：没有免费的午餐</h2>
 <p><em>(参考时间: 00:23:27)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_23_40.png" alt="架构：没有免费的午餐——架构是&quot;受限&quot;与&quot;自由&quot;之间的平衡" loading="lazy">   <p class="video-caption">📷 架构：没有免费的午餐——架构是&quot;受限&quot;与&quot;自由&quot;之间的平衡<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=1420" target="_blank" rel="noopener">回到原视频 (00:23:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_23_40.png" alt="架构：没有免费的午餐——架构是&quot;受限&quot;与&quot;自由&quot;之间的平衡" loading="lazy">   <p class="video-caption">📷 架构：没有免费的午餐——架构是&quot;受限&quot;与&quot;自由&quot;之间的平衡<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=1420" target="_blank" rel="noopener">回到原视频 (00:23:40)</a></p> </div>
 
 <h3 id="21">2.1 顺着需求做架构，会得到什么</h3>
 <p><em>(参考时间: 00:23:37)</em></p>
@@ -667,11 +698,11 @@
 <p>人类社会的进步，某种程度上就是<strong>不断打破旧假设</strong>的过程。新产业诞生、旧产业消亡，在新旧交替的时候，就有人才的流转，<strong>有些人就自然而然被淘汰了</strong>……你们每个人都会经历很多这样的事，最终才能真正理解。</p>
 </blockquote>
 <p>他自己小时候经历过国企改革、房地产崩盘，再到互联网、云计算、AI——<strong>每一波浪潮都有这样的新旧交替，也都是一种架构上的变化。</strong></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_31_40.png" alt="架构的假设也有有效期：假设改变时，抽象开始泄漏" loading="lazy">   <p class="video-caption">📷 架构的假设也有有效期：假设改变时，抽象开始泄漏<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=1900" target="_blank" rel="noopener">回到原视频 (00:31:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_31_40.png" alt="架构的假设也有有效期：假设改变时，抽象开始泄漏" loading="lazy">   <p class="video-caption">📷 架构的假设也有有效期：假设改变时，抽象开始泄漏<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=1900" target="_blank" rel="noopener">回到原视频 (00:31:40)</a></p> </div>
 
 <h3 id="23-mapreduce">2.3 案例：MapReduce 用"限制"换来一个抽象</h3>
 <p><em>(参考时间: 00:33:20)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_36_40.png" alt="MapReduce：接受计算形式，换取集群能力" loading="lazy">   <p class="video-caption">📷 MapReduce：接受计算形式，换取集群能力<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=2200" target="_blank" rel="noopener">回到原视频 (00:36:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_36_40.png" alt="MapReduce：接受计算形式，换取集群能力" loading="lazy">   <p class="video-caption">📷 MapReduce：接受计算形式，换取集群能力<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=2200" target="_blank" rel="noopener">回到原视频 (00:36:40)</a></p> </div>
 
 <p>讲者给了一个具体的架构变化案例：<strong>2004 年，Jeff Dean 与 Sanjay Ghemawat 发表 MapReduce。</strong></p>
 <p>这篇文章非常非常好读——<strong>你只要看那个例子就懂了</strong>：</p>
@@ -704,11 +735,11 @@
 <li><strong>成功</strong>：大家发现"原来有这样一层抽象层，写分布式程序真的变容易了"，而且还能容错。Google 当时遇到的最大问题是：<strong>机器一多，整个系统就不可靠了</strong>——跑一个全互联网数据的索引，几乎一定会有一台机器掉线或故障。而 <strong>LAMP 的基本假设是"机器是好的"</strong>（你们的电脑做大作业时也假设机器不会突然消失；如果真消失了，你会用社会工程的方式跟老师说"我的机器没了"，但 Google 不能用这个方式解决问题，<strong>它必须用一个 system 抽象来解决问题</strong>）。</li>
 <li><strong>失败</strong>：这个限制只适合<strong>离线任务</strong>。第一，用起来不那么方便；第二，如果需求走向<strong>实时/流式</strong>（比如银行的订单），MapReduce 就撑不住了，你需要更高效的架构——今天的答案是 <strong>Spark</strong> 这样的计算引擎，和 <strong>Flink</strong> 这样的流式数据处理（而 Flink 本身也和函数式编程有千丝万缕的联系）。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_37_40.png" alt="当计算不再是一轮批处理：Spark 与 Flink 的新约束" loading="lazy">   <p class="video-caption">📷 当计算不再是一轮批处理：Spark 与 Flink 的新约束<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=2260" target="_blank" rel="noopener">回到原视频 (00:37:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_37_40.png" alt="当计算不再是一轮批处理：Spark 与 Flink 的新约束" loading="lazy">   <p class="video-caption">📷 当计算不再是一轮批处理：Spark 与 Flink 的新约束<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=2260" target="_blank" rel="noopener">回到原视频 (00:37:40)</a></p> </div>
 
 <h3 id="24-agent-harness-first-principleeverything-is-a-plugin">2.4 Agent harness 的 first principle：Everything is a plugin</h3>
 <p><em>(参考时间: 00:38:21)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_38_40.png" alt="设计 Agent Harness 的 first principle：Everything Is a Plugin" loading="lazy">   <p class="video-caption">📷 设计 Agent Harness 的 first principle：Everything Is a Plugin<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=2320" target="_blank" rel="noopener">回到原视频 (00:38:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_38_40.png" alt="设计 Agent Harness 的 first principle：Everything Is a Plugin" loading="lazy">   <p class="video-caption">📷 设计 Agent Harness 的 first principle：Everything Is a Plugin<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=2320" target="_blank" rel="noopener">回到原视频 (00:38:40)</a></p> </div>
 
 <p>"我讲了那么多，其实只说了一件事：<strong>架构是受限和自由之间的平衡。</strong>"</p>
 <p>现在回到那艘航母：如果设计一个 Agent Harness，<strong>你的 first principle 是什么？</strong> 回到第一个提交——<strong>microkernel，做一个操作系统</strong>。那"操作系统"意味着什么？</p>
@@ -748,7 +779,7 @@
 <hr />
 <h2 id="3">3. 设计：一个以事件为地基的世界模型</h2>
 <p><em>(参考时间: 00:41:44)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_42_20.png" alt="构建 Agent Harness 的&quot;世界模型&quot;：Session、Agent 与 UI slots" loading="lazy">   <p class="video-caption">📷 构建 Agent Harness 的&quot;世界模型&quot;：Session、Agent 与 UI slots<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=2540" target="_blank" rel="noopener">回到原视频 (00:42:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_42_20.png" alt="构建 Agent Harness 的&quot;世界模型&quot;：Session、Agent 与 UI slots" loading="lazy">   <p class="video-caption">📷 构建 Agent Harness 的&quot;世界模型&quot;：Session、Agent 与 UI slots<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=2540" target="_blank" rel="noopener">回到原视频 (00:42:20)</a></p> </div>
 
 <h3 id="31-session-ground-truth">3.1 Session 是唯一的 ground truth</h3>
 <p><em>(参考时间: 00:41:44)</em></p>
@@ -760,7 +791,7 @@
 <li><strong>模型的历史不是"存储"的，而是从这些事件派生的</strong>（derive messages）。</li>
 </ul>
 <p>也就是说，它有一个完整的事件日志——<strong>这就是 event sourcing</strong>。（呼应上一节的取舍讨论：这里选择了"事实优先"的干净模型，代价是要为"投影"和性能付出努力。）</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_48_30.png" alt="Session 是唯一的 ground truth，模型历史由事件派生" loading="lazy">   <p class="video-caption">📷 Session 是唯一的 ground truth，模型历史由事件派生<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=2910" target="_blank" rel="noopener">回到原视频 (00:48:30)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_48_30.png" alt="Session 是唯一的 ground truth，模型历史由事件派生" loading="lazy">   <p class="video-caption">📷 Session 是唯一的 ground truth，模型历史由事件派生<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=2910" target="_blank" rel="noopener">回到原视频 (00:48:30)</a></p> </div>
 
 <h3 id="32-event-bus">3.2 Event bus：插件唯一的公共语言</h3>
 <p><em>(参考时间: 00:42:53)</em></p>
@@ -847,18 +878,18 @@
 <li>模型正在推理输出时你继续提问，这个新问题<strong>应该等这一轮工具全部完成再注入</strong>，还是<strong>在下一次工具调用后就立刻注入</strong>？</li>
 <li>还是你<strong>按 ESC 停下来</strong>再继续？</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_50_00.png" alt="Session：从事实到投影" loading="lazy">   <p class="video-caption">📷 Session：从事实到投影<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3000" target="_blank" rel="noopener">回到原视频 (00:50:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_50_00.png" alt="Session：从事实到投影" loading="lazy">   <p class="video-caption">📷 Session：从事实到投影<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3000" target="_blank" rel="noopener">回到原视频 (00:50:00)</a></p> </div>
 
 <h3 id="34-hook">3.4 原子能力：hook 尚未落盘的事件</h3>
 <p><em>(参考时间: 00:50:24)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_50_40.png" alt="Agent：接收输入与动态上下文（followup / inject / steer）" loading="lazy">   <p class="video-caption">📷 Agent：接收输入与动态上下文（followup / inject / steer）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3040" target="_blank" rel="noopener">回到原视频 (00:50:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_50_40.png" alt="Agent：接收输入与动态上下文（followup / inject / steer）" loading="lazy">   <p class="video-caption">📷 Agent：接收输入与动态上下文（followup / inject / steer）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3040" target="_blank" rel="noopener">回到原视频 (00:50:40)</a></p> </div>
 
 <p>还有一个能力，讲者认为是<strong>整个系统设计里非常关键的一环</strong>：</p>
 <blockquote>
 <p><code>session.event</code> 可以 hook <strong>一些还没有 persist 的事件</strong>。</p>
 </blockquote>
 <p>也就是说，插件不再只能"看"了之后再推一个新事件上去，而是<strong>可以篡改</strong>：比如把一个东西扔掉，或者改写它。例如 agent 下的 <strong><code>preStep</code></strong>——在每一步之前，插件可以先干一些事，<strong>甚至往 agent 的 loop 里 inject 一段 prompt</strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_51_20.png" alt="Hooks：参与待执行的决策（agent/pre-step）" loading="lazy">   <p class="video-caption">📷 Hooks：参与待执行的决策（agent/pre-step）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3080" target="_blank" rel="noopener">回到原视频 (00:51:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_51_20.png" alt="Hooks：参与待执行的决策（agent/pre-step）" loading="lazy">   <p class="video-caption">📷 Hooks：参与待执行的决策（agent/pre-step）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3080" target="_blank" rel="noopener">回到原视频 (00:51:20)</a></p> </div>
 
 <h3 id="35">3.5 一个例子：把时区和指纹注入上下文</h3>
 <p><em>(参考时间: 00:51:56)</em></p>
@@ -872,11 +903,11 @@
 <li><strong>架构写法</strong>：在 agent 的 <code>preStep</code> 上挂一个 hook，把上下文内容改掉。</li>
 </ul>
 <p><strong>这就是整体架构：插件挂在一个总线上，只有少量协作接口；每个插件绝大部分状态留在本地，但它们能感知到全局的 agent loop、session，以及各种 projections</strong>——所以每个插件都能按需得到它想要的关于"当前 LLM inference 到哪一步了""别的插件做了什么"的信息，而一切仍然<strong>以大模型推理为核心</strong>。</p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_53_00.png" alt="插件挂在&quot;总线&quot;上" loading="lazy">   <p class="video-caption">📷 插件挂在&quot;总线&quot;上<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3180" target="_blank" rel="noopener">回到原视频 (00:53:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_53_00.png" alt="插件挂在&quot;总线&quot;上" loading="lazy">   <p class="video-caption">📷 插件挂在&quot;总线&quot;上<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3180" target="_blank" rel="noopener">回到原视频 (00:53:00)</a></p> </div>
 
 <h3 id="36">3.6 白板一块，为什么是核弹</h3>
 <p><em>(参考时间: 00:52:58)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_00_54_00.png" alt="一切都是为了插件生态：TUI、pdf-reader、better-sidebar 与 Creator Mode" loading="lazy">   <p class="video-caption">📷 一切都是为了插件生态：TUI、pdf-reader、better-sidebar 与 Creator Mode<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3240" target="_blank" rel="noopener">回到原视频 (00:54:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_54_00.png" alt="一切都是为了插件生态：TUI、pdf-reader、better-sidebar 与 Creator Mode" loading="lazy">   <p class="video-caption">📷 一切都是为了插件生态：TUI、pdf-reader、better-sidebar 与 Creator Mode<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3240" target="_blank" rel="noopener">回到原视频 (00:54:00)</a></p> </div>
 
 <p>讲者的判断是：<strong>这套设计的一切都是为了插件的生态。</strong></p>
 <p>他回忆内测版本的观感：</p>
@@ -890,7 +921,7 @@
 <li><strong>PDF Reader</strong> 这类插件则是 hook 一些生命周期：当"加载 @ 文件"发生时，把自己的能力 inject 进去，同样以事件方式管理。</li>
 <li>他还提到一个有趣的历史：<strong>最早 DeepSeek Harness 官方仓库里是有 TUI 的，后来 TUI 被从仓库里移除了</strong>，现在是一个第三方的 text UI。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_00_49_00.png" alt="Session 的两种投影：给人看的 chat，与给开发者看的 agent trajectory" loading="lazy">   <p class="video-caption">📷 Session 的两种投影：给人看的 chat，与给开发者看的 agent trajectory<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=2940" target="_blank" rel="noopener">回到原视频 (00:49:00)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_00_49_00.png" alt="Session 的两种投影：给人看的 chat，与给开发者看的 agent trajectory" loading="lazy">   <p class="video-caption">📷 Session 的两种投影：给人看的 chat，与给开发者看的 agent trajectory<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=2940" target="_blank" rel="noopener">回到原视频 (00:49:00)</a></p> </div>
 
 <h3 id="37-creator-mode">3.7 creator mode 与"许愿式插件"</h3>
 <p><em>(参考时间: 00:55:49)</em></p>
@@ -923,11 +954,11 @@
 <blockquote>
 <p>所以你看起来它是一个白板，<strong>但实际上它是一颗核弹。</strong></p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_01_00_20.png" alt="creator mode：许愿生成的插件（token 用量与实时推理速度）" loading="lazy">   <p class="video-caption">📷 creator mode：许愿生成的插件（token 用量与实时推理速度）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3620" target="_blank" rel="noopener">回到原视频 (01:00:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_00_20.png" alt="creator mode：许愿生成的插件（token 用量与实时推理速度）" loading="lazy">   <p class="video-caption">📷 creator mode：许愿生成的插件（token 用量与实时推理速度）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3620" target="_blank" rel="noopener">回到原视频 (01:00:20)</a></p> </div>
 
 <h3 id="38">3.8 代价：插件不是万能的</h3>
 <p><em>(参考时间: 01:03:03)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_03_20.png" alt="那么，代价呢：插件之间的语义冲突与十个自动压缩插件的 1/1024" loading="lazy">   <p class="video-caption">📷 那么，代价呢：插件之间的语义冲突与十个自动压缩插件的 1/1024<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3800" target="_blank" rel="noopener">回到原视频 (01:03:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_03_20.png" alt="那么，代价呢：插件之间的语义冲突与十个自动压缩插件的 1/1024" loading="lazy">   <p class="video-caption">📷 那么，代价呢：插件之间的语义冲突与十个自动压缩插件的 1/1024<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3800" target="_blank" rel="noopener">回到原视频 (01:03:20)</a></p> </div>
 
 <p><strong>所有的好处都是有代价的。</strong> 代价是什么？</p>
 <p>虽然我们在 <strong>event 这一层</strong>做了统一对齐（大家都要用同一套事件、类型匹配不上就编译不过），<strong>但所有插件自己的状态管理还是在自己手里</strong>——比如那个 "better sidebar" 插件，它的窗口是什么、终端怎么表示，都在它自己里面。它可以创建自己的事件推到总线上让别人看到，<strong>但插件与插件之间的语义可能是冲突的</strong>：</p>
@@ -950,7 +981,7 @@
 <p><em>(参考时间: 01:05:56)</em></p>
 <h3 id="41-release-nothing">4.1 release 一个 nothing</h3>
 <p><em>(参考时间: 01:06:00)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_06_20.png" alt="维护和生态：把试错留在用户现场" loading="lazy">   <p class="video-caption">📷 维护和生态：把试错留在用户现场<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=3980" target="_blank" rel="noopener">回到原视频 (01:06:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_06_20.png" alt="维护和生态：把试错留在用户现场" loading="lazy">   <p class="video-caption">📷 维护和生态：把试错留在用户现场<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=3980" target="_blank" rel="noopener">回到原视频 (01:06:20)</a></p> </div>
 
 <p>前面讲的都是"简化模型"：做一个需求 → 需求确定 → release → 挣钱。<strong>但 DeepSeek Harness 走了一条不太一样的路线：</strong></p>
 <blockquote>
@@ -966,7 +997,7 @@
 <p>所以在他看来，<strong>event bus 真正能力不在于接那些花哨的小东西</strong>（hook 一个事件、把 UI 增强一下），<strong>而在于它可以承载一整个生态</strong>——它当然可以互相增强：调用工具、工具再互相组合。</p>
 <h3 id="42-ai">4.2 第一种用法：给超级应用装 AI 原生能力</h3>
 <p><em>(参考时间: 01:07:54)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_07_40.png" alt="方向一：大型 App 的 AI 增强，只需要一个非常小的抽象层" loading="lazy">   <p class="video-caption">📷 方向一：大型 App 的 AI 增强，只需要一个非常小的抽象层<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=4060" target="_blank" rel="noopener">回到原视频 (01:07:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_07_40.png" alt="方向一：大型 App 的 AI 增强，只需要一个非常小的抽象层" loading="lazy">   <p class="video-caption">📷 方向一：大型 App 的 AI 增强，只需要一个非常小的抽象层<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=4060" target="_blank" rel="noopener">回到原视频 (01:07:40)</a></p> </div>
 
 <p>讲者说他第一个想接入的是<strong>超级应用（super app）</strong>，而且<strong>只需要一个非常小的抽象层</strong>。</p>
 <p>以 WPS 这类办公软件为例——他要改造的东西<strong>只需要支持两个操作</strong>（讲者现场数到了三步）：</p>
@@ -997,7 +1028,7 @@
 <li><strong>演示中最有说服力的一幕</strong>：AI 开始工作的时候，<strong>所有编辑照样可以进行，但那个对象被锁住了</strong>——因为他对超级应用只需要"锁对象 + 把锁住的对象 hand off 给模型 + 模型改完送回来"这些接口；</li>
 <li><strong>因为我是放到总线上的，整个生态都归我。</strong></li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_01_09_50.png" alt="Bridge 演示：画布上的对象被锁定，同时 AI 可以编辑它" loading="lazy">   <p class="video-caption">📷 Bridge 演示：画布上的对象被锁定，同时 AI 可以编辑它<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=4190" target="_blank" rel="noopener">回到原视频 (01:09:50)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_09_50.png" alt="Bridge 演示：画布上的对象被锁定，同时 AI 可以编辑它" loading="lazy">   <p class="video-caption">📷 Bridge 演示：画布上的对象被锁定，同时 AI 可以编辑它<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=4190" target="_blank" rel="noopener">回到原视频 (01:09:50)</a></p> </div>
 
 <p>讲者由此质疑了一种常见的产品形态：</p>
 <blockquote>
@@ -1010,7 +1041,7 @@
 </ul>
 <h3 id="43-generative-ui">4.3 第二种用法：generative UI</h3>
 <p><em>(参考时间: 01:12:34)</em></p>
-<div class="video-card screenshot-card">   <img src="images/shot_01_12_40.png" alt="方向二：GenUI——建立 Session（卡片）与模型的双向通道" loading="lazy">   <p class="video-caption">📷 方向二：GenUI——建立 Session（卡片）与模型的双向通道<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=4360" target="_blank" rel="noopener">回到原视频 (01:12:40)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_12_40.png" alt="方向二：GenUI——建立 Session（卡片）与模型的双向通道" loading="lazy">   <p class="video-caption">📷 方向二：GenUI——建立 Session（卡片）与模型的双向通道<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=4360" target="_blank" rel="noopener">回到原视频 (01:12:40)</a></p> </div>
 
 <p>第二个方向利用了 event bus 的"随便 hook"特性：<strong>建立一条 session 与模型之间的双向通道</strong>。</p>
 <p>规则很简单：</p>
@@ -1049,9 +1080,9 @@
 <li>一方面，<strong>插件生态让上下文可以被更好地管理</strong>：上下文压缩、动态 UI、上下文 fork……</li>
 <li>另一方面，<strong>你甚至可以把聊天框整个扔掉</strong>——面对一个任务，生成一个真正好的 generative UI。</li>
 </ul>
-<div class="video-card screenshot-card">   <img src="images/shot_01_14_50.png" alt="generative UI 演示：成语接龙（点击 → 注入上下文 → 模型续接 → 更新界面）" loading="lazy">   <p class="video-caption">📷 generative UI 演示：成语接龙（点击 → 注入上下文 → 模型续接 → 更新界面）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=4490" target="_blank" rel="noopener">回到原视频 (01:14:50)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_14_50.png" alt="generative UI 演示：成语接龙（点击 → 注入上下文 → 模型续接 → 更新界面）" loading="lazy">   <p class="video-caption">📷 generative UI 演示：成语接龙（点击 → 注入上下文 → 模型续接 → 更新界面）<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=4490" target="_blank" rel="noopener">回到原视频 (01:14:50)</a></p> </div>
 
-<div class="video-card screenshot-card">   <img src="images/shot_01_17_20.png" alt="生成式五子棋：状态在 UI 里，落子由模型思考决定" loading="lazy">   <p class="video-caption">📷 生成式五子棋：状态在 UI 里，落子由模型思考决定<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=4640" target="_blank" rel="noopener">回到原视频 (01:17:20)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_17_20.png" alt="生成式五子棋：状态在 UI 里，落子由模型思考决定" loading="lazy">   <p class="video-caption">📷 生成式五子棋：状态在 UI 里，落子由模型思考决定<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=4640" target="_blank" rel="noopener">回到原视频 (01:17:20)</a></p> </div>
 
 <h3 id="44">4.4 回头看插件本身：入侵了没有</h3>
 <p><em>(参考时间: 01:18:47)</em></p>
@@ -1099,7 +1130,7 @@
 <blockquote>
 <p><strong>这就是一个操作系统</strong>——你可以在这里面闭环完成非常非常多的事情。</p>
 </blockquote>
-<div class="video-card screenshot-card">   <img src="images/shot_01_27_50.png" alt="生态闭环：超级应用把任务丢到总线上，整个插件生态（数据库 / 记忆 / bot）协作完成" loading="lazy">   <p class="video-caption">📷 生态闭环：超级应用把任务丢到总线上，整个插件生态（数据库 / 记忆 / bot）协作完成<br><a href="https://www.bilibili.com/video/BV144nc6KEA4/?t=5270" target="_blank" rel="noopener">回到原视频 (01:27:50)</a></p> </div>
+<div class="video-card screenshot-card">   <img src="images/shot_01_27_50.png" alt="生态闭环：超级应用把任务丢到总线上，整个插件生态（数据库 / 记忆 / bot）协作完成" loading="lazy">   <p class="video-caption">📷 生态闭环：超级应用把任务丢到总线上，整个插件生态（数据库 / 记忆 / bot）协作完成<br><a href="https://www.bilibili.com/video/BV144nc6KEA4?t=5270" target="_blank" rel="noopener">回到原视频 (01:27:50)</a></p> </div>
 
 <h3 id="46">4.6 一个操作系统的样子</h3>
 <p><em>(参考时间: 01:28:17)</em></p>
@@ -1161,7 +1192,8 @@
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            mermaid.initialize({ startOnLoad: false, theme: 'default' });
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
 
             // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
             const codeNodes = document.querySelectorAll('pre code, .highlight code');
