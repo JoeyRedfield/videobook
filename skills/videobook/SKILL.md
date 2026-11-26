@@ -23,7 +23,7 @@ metadata:
    所有相对路径（`output/<video_id>/...`）都相对它解析。仓库不在本地时先
    `git clone https://github.com/Luke-Evan/videobook.git` 到用户存放代码项目的目录
    （不要放临时目录，也不要另建 projects 目录），再 `cd` 进去。
-2. Python >= 3.12。装依赖：`uv sync`（用 uv 时）或 `pip install -r requirements.txt`。
+2. Python >= 3.12。装依赖：`uv sync`（依赖声明在 `pyproject.toml`，版本锁定在 `uv.lock`）。
    执行统一走仓库环境的解释器：`uv run python src/xxx.py` 或 `.venv/Scripts/python.exe src/xxx.py`。
 3. **一次性登录**：`python src/capture_frames.py --setup-profile` 弹出专用 Chrome（数据目录 `.capture-profile/`），
    扫码登录 B 站 / YouTube 后关窗即可，登录态长期复用。登录账号的会员档位 = 截图清晰度上限。
@@ -42,7 +42,7 @@ metadata:
 |---|---|---|---|---|
 | 1 | 提取字幕 | `python src/dump_transcript.py "<URL>"` | `references/transcript.md` | B 站需 |
 | 1b | 平台无字幕时本地 ASR 兜底 | `python src/asr_transcript.py <video_id>` | `references/transcript.md` | 否（耗时长） |
-| 1.5 | 课程官方讲义 + 4K 幻灯片（**默认执行**，课程无主页才跳过） | `python src/course_assets.py <video_id> --course-url <课程主页>` | `references/course-assets.md` | 渲染需 |
+| 1.5 | 课程官方讲义 + 4K 幻灯片（**默认执行**，课程无主页才跳过；发布成 2K AVIF） | `python src/course_assets.py <video_id> --course-url <课程主页>` | `references/course-assets.md` | 渲染需 |
 | 2 | 大模型把字幕改写成 `book.md` | 按排版指令生成（`references/stitcher-prompt.md`，仓库 `prompts/stitcher_system.md` 存在时以它为准） | `references/writing.md` | 否 |
 | 2b | 目录占位符 → 真目录 | `python src/build_toc.py output/<id>/book.md`（可 `--check` 校验；第四步渲染前也会自动兜底） | `references/writing.md` | 否 |
 | 2c | 字幕校订对照稿（可选） | `python src/make_corrected.py <video_id>` | `references/correction.md` | 否 |
@@ -80,7 +80,7 @@ metadata:
 10. 生成或修改 HTML 时，文本与背景对比度不低于 WCAG AA 的 4.5:1。
 11. 各步幂等可重跑：占位符物化前脚本自动备份 `book.tagged.md`，只要它还在，重跑第三步即可恢复截图。
 12. **完整性与浏览器 QA**：默认生成覆盖全片的详细笔记；只有用户明确要求时才生成“提炼核心观点”摘要。`book.md` 定稿后再截帧和物化，交付前按仓库 `docs/quality-checklist.md` 检查实际截图、Mermaid SVG、懒加载图片、目录/lightbox、移动端布局，并在 Pages 更新后核对线上文件。
-13. **截帧期间不改 `book.md` 正文**：`capture_frames.py` 在整批截完后才统一读 `book.md` 物化图片。截帧开始后改正文/图注，可能被旧占位符清单或最后一次写入覆盖。正确顺序：`book.md` 定稿 → 截帧 → 逐帧核对画面再改图注 → 重跑 `post_process.py`；需要重截时只删对应 `images/shot_*.png` 再跑。
+13. **截帧期间不改 `book.md` 正文**：`capture_frames.py` 在整批截完后才统一读 `book.md` 物化图片。截帧开始后改正文/图注，可能被旧占位符清单或最后一次写入覆盖。正确顺序：`book.md` 定稿 → 截帧 → 逐帧核对画面再改图注 → 重跑 `post_process.py`；需要重截时只删对应 `images/shot_*`（`.avif` / `.webp` / `.png`）再跑。
 14. **会议演讲 / 长问答视频的截图按实际画面写图注**：Q&A 时大屏常常停在最后一页，也可能被讲者翻回旧页，截出来的未必是讲者特写。截完逐张看再写/改图注，不要按字幕猜，也不要把同一页幻灯片在多章重复堆图；幻灯片上的精确数字优先于口播约数。
 
 ## 交付（第五步要一次性说清）
@@ -89,7 +89,7 @@ metadata:
 2. 预览地址 `http://localhost:12345/book.html`，关闭服务在终端按 `Ctrl+C`；
 3. YouTube 视频需浏览器能访问 YouTube（代理），B 站视频可直接看；
 4. 截图清晰度取决于 `.capture-profile/` 里登录账号的档位；要更清晰就换账号登录后重跑第三步。**YouTube 匿名会话只有 720p 流、成图约 830–880px 宽**（脚本的顶档流锁定目前只对 B 站实现），交付时如实说明，别承诺 1080p（见 `references/capture.md`）；
-5. 用了课程官方资料时，说明书中幻灯片插图是官方 4K 渲染图（书首已注明来源与 CC 许可），演示帧仍是视频帧，`course/` 目录可整体删除不影响阅读；
+5. 用了课程官方资料时，说明书中幻灯片插图是官方幻灯片渲染图（4K 母版重编码为 2K AVIF；书首已注明来源与 CC 许可），演示帧仍是视频帧，`course/` 目录可整体删除不影响阅读；
 6. 询问是否删除流程中产生的大文件（铁律 9）：媒体文件（`audio.m4a`、`video_source.mp4`），
    以及 `course/_probe_frames/` 这类抽帧中间产物（一次幻灯片定位可能上百 MB）；`images/` 是成品引用，建议保留。
 

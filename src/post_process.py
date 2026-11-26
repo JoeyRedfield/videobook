@@ -7,8 +7,33 @@ import argparse
 import html
 import os
 import re
+import shutil
 import urllib.parse as urlparse
 import markdown
+
+from image_export import EXT_ALT, image_path
+
+# 自托管西文字体：CaskaydiaCove Nerd Font Mono 子集（SIL OFL 1.1）
+# 来源：Nerd Fonts CascadiaCode 发布包，已子集化为拉丁字母/标点/箭头等常用符号。
+# 产物随仓库分发，渲染时无需任何字体工具；许可与版权见
+# assets/fonts/LICENSE-OFL-CascadiaCode.txt
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONT_SRC = os.path.join(BASE, "assets", "fonts")
+FONT_FILES = ("caskaydia-nfm-regular.woff2", "caskaydia-nfm-semibold.woff2",
+              "caskaydia-nfm-bold.woff2", "LICENSE-OFL-CascadiaCode.txt")
+
+
+def copy_webfonts(book_dir: str) -> int:
+    """把字体复制进书的 fonts/ 目录，让每个发布目录自包含（相对路径即可命中）。"""
+    dst = os.path.join(book_dir, "fonts")
+    os.makedirs(dst, exist_ok=True)
+    n = 0
+    for fn in FONT_FILES:
+        src = os.path.join(FONT_SRC, fn)
+        if os.path.isfile(src):
+            shutil.copyfile(src, os.path.join(dst, fn))
+            n += 1
+    return n
 
 # ─────────────────────────────────────────────
 # 平台检测与 ID 提取
@@ -115,29 +140,31 @@ def replace_screenshots_with_embeds(md_content: str, video_url: str, images_dir:
     # 匹配 ![任意描述](SCREENSHOT:HH:MM:SS) 或 ![任意描述](SCREENSHOT:HH:MM:SS.xxx)
     # 匹配两种形态：
     #   1) 占位符 ![描述](SCREENSHOT:HH:MM:SS[.xxx])
-    #   2) 已物化图片链接 ![描述](images/shot_HH_MM_SS.png) 或 ![描述](shot_HH_MM_SS.png)
+    #   2) 已物化图片链接 ![描述](images/shot_HH_MM_SS.avif) 或 ![描述](slide_001.avif)
     pattern = (
         r'!\[([^\]]*)\]\('
         r'(?:SCREENSHOT:(\d{2}:\d{2}:\d{2}(?:\.\d+)?)'
-        r'|(?:images/)?shot_(\d{2})_(\d{2})_(\d{2})\.png'
-        r'|(?:images/)?slide_(\d{3})\.png'
+        r'|((?:images/)?(?:shot_\d{2}_\d{2}_\d{2}|slide_\d{3})\.(?:' + EXT_ALT + r'))'
         r')\)'
     )
 
     def replacer(match):
-        desc = match.group(1)
-        if match.group(2):
-            ts = match.group(2).split('.')[0]
-        elif match.group(6):
-            ts = None  # 官方课件图，无时间锚点
+        desc, ts, ref = match.group(1), match.group(2), match.group(3)
+        if ts:
+            ts = ts.split('.')[0]
         else:
-            ts = ":".join(match.group(i) for i in (3, 4, 5))
+            tsm = re.search(r"shot_(\d{2})_(\d{2})_(\d{2})\.", ref or "")
+            ts = ":".join(tsm.groups()) if tsm else None  # 官方课件图无时间锚点
         image_rel = None
         if images_dir:
-            fname = ("slide_" + match.group(6) + ".png" if ts is None
-                     else "shot_" + ts.split('.')[0].replace(":", "_") + ".png")
-            if os.path.exists(os.path.join(images_dir, fname)):
-                image_rel = "images/" + fname
+            if ref:
+                base = os.path.basename(ref)
+                if os.path.exists(os.path.join(images_dir, base)):
+                    image_rel = "images/" + base
+            else:
+                path = image_path(images_dir, "shot_" + ts.replace(":", "_"))
+                if path:
+                    image_rel = "images/" + os.path.basename(path)
         if ts is None and image_rel is None:
             return match.group(0)  # 幻灯片图缺失时保留原 Markdown，不生成空锚点卡片
         # 卡片保持单行，避免插入引用或列表时跨行 HTML 提前关闭正文容器。
@@ -248,8 +275,7 @@ def process_markdown(video_url: str, md_file: str):
     print(">> 正在将截图占位符替换为嵌入式视频播放器...")
     screenshot_pattern = (
         r'!\[[^\]]*\]\((?:SCREENSHOT:\d{2}:\d{2}:\d{2}(?:\.\d+)?'
-        r'|(?:images/)?shot_\d{2}_\d{2}_\d{2}\.png'
-        r'|(?:images/)?slide_\d{3}\.png)\)'
+        r'|(?:images/)?(?:shot_\d{2}_\d{2}_\d{2}|slide_\d{3})\.(?:' + EXT_ALT + r'))\)'
     )
     count = len(re.findall(screenshot_pattern, content))
 
@@ -259,8 +285,10 @@ def process_markdown(video_url: str, md_file: str):
     else:
         print(">> 未发现截图占位符，直接转换")
 
-    # 2) 将 Markdown 转为精美的 HTML
+    # 2) 将 Markdown 转为精美的 HTML（先把自托管字体放到书目录，页面用相对路径引用）
     print(">> 正在生成 HTML 电子书...")
+    n_fonts = copy_webfonts(os.path.dirname(os.path.abspath(md_file)))
+    print(f">> 已投放 {n_fonts} 个字体文件 -> fonts/")
     html_output = md_to_html(content, title)
 
     # 3) 保存 HTML 文件
@@ -294,24 +322,55 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
         /* ── 基础重置 ── */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            color-scheme: light;
+            color-scheme: light dark;
             --bg-primary: #f7f7f8;
             --bg-secondary: #ffffff;
             --bg-card: #eef0f3;
             --bg-code: #f2f3f5;
             --text-primary: #1f2328;
+            --text-strong: #0f172a;
             --text-secondary: #57606a;
             --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
             --accent: #2563eb;
             --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
             --border: #d9dce1;
             --border-subtle: #e7e9ec;
             --radius: 12px;
             --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
         }
 
         html {
@@ -319,7 +378,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         }
 
         body {
-            font-family: 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.8;
@@ -369,7 +428,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             font-size: 2.2em;
             font-weight: 700;
             margin: 0 0 12px;
-            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            background: var(--heading-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -399,7 +458,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         }
 
         strong {
-            color: #0f172a;
+            color: var(--text-strong);
             font-weight: 600;
         }
 
@@ -483,12 +542,12 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
         /* ── 代码 ── */
         code {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
             background: var(--bg-code);
             padding: 2px 7px;
             border-radius: 5px;
             font-size: 0.88em;
-            color: #6d28d9;
+            color: var(--code-text);
         }
 
         pre {
@@ -518,7 +577,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         }
         .video-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12);
+            box-shadow: var(--shadow-hover);
         }
 
         .video-wrapper {
@@ -573,7 +632,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         }
         .lightbox-caption {
             position: absolute; bottom: 14px; left: 0; right: 0;
-            text-align: center; color: var(--text-secondary); font-size: 0.85em;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
         }
 
         /* ── 顶部信息栏 ── */
@@ -625,7 +684,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            mermaid.initialize({ startOnLoad: false, theme: 'default' });
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
 
             // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
             const codeNodes = document.querySelectorAll('pre code, .highlight code');

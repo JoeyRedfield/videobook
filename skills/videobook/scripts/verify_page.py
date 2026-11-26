@@ -9,9 +9,9 @@
 
 期望值全部从 output/<video_id>/book.md 推导，不硬编码任何一本书的数字：
   * Mermaid 图数量     = ```mermaid 代码围栏数量
-  * 截图卡片数量       = SCREENSHOT:HH:MM:SS / shot_HH_MM_SS.png / slide_NNN.png 占位符数量
+  * 截图卡片数量       = SCREENSHOT:HH:MM:SS / shot_HH_MM_SS.* / slide_NNN.* 占位符数量
   * 目录链接数量       = (## 数量 - “目录”标题) + ### 数量（post_process 的 toc_depth 2-3）
-  * 图片文件           = images/shot_HH_MM_SS.png，逐个检查是否存在及大小
+  * 图片文件           = images/shot_HH_MM_SS.(avif|webp|png)，逐个检查是否存在及大小
 
 产物（写到本脚本同目录）：
   qa-desktop.png  qa-mobile.png  qa-lightbox.png  qa-diagram.png
@@ -44,10 +44,24 @@ DEFAULT_URL = "http://127.0.0.1:12345/book.html"
 SCREENSHOT_PLACEHOLDER = re.compile(
     r"!\[([^\]]*)\]\("
     r"(?:SCREENSHOT:(\d{2}:\d{2}:\d{2}(?:\.\d+)?)"
-    r"|(?:images/)?shot_(\d{2})_(\d{2})_(\d{2})\.png"
-    r"|(?:images/)?slide_(\d{3})\.png"
+    r"|(?:images/)?shot_(\d{2})_(\d{2})_(\d{2})\.(?:png|avif|webp)"
+    r"|(?:images/)?slide_(\d{3})\.(?:png|avif|webp)"
     r")\)"
 )
+# 物化后的图片扩展名，与 src/image_export.py 的 IMG_EXTS 是同一组（此处按新书优先序）：
+# 新书默认 2K AVIF，Pillow 版本或编码器不可用时降级 WebP，旧书仍是 PNG。
+IMG_EXTS = (".avif", ".webp", ".png")
+
+
+def image_file(stem: str) -> Path | None:
+    """按茎名找已物化的图片（images/shot_00_01_02 → 实际存在的那一个扩展名）。"""
+    for ext in IMG_EXTS:
+        path = ROOT / (stem + ext)
+        if path.is_file():
+            return path
+    return None
+
+
 MERMAID_FENCE = re.compile(r"^\s*```mermaid\s*$", re.M)
 HEADING = re.compile(r"^(#{2,3})\s+(.*?)\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
@@ -87,14 +101,14 @@ def parse_book_md(text: str) -> dict:
         desc = m.group(1).strip()
         if m.group(2):  # SCREENSHOT:HH:MM:SS
             ts = m.group(2).split(".")[0]
-            filename = "images/shot_" + ts.replace(":", "_") + ".png"
-        elif m.group(6):  # slide_NNN.png（官方课件图，无时间锚点）
+            stem = "images/shot_" + ts.replace(":", "_")
+        elif m.group(6):  # slide_NNN（官方课件图，无时间锚点）
             ts = None
-            filename = "images/slide_" + m.group(6) + ".png"
-        else:  # 已物化的 shot_HH_MM_SS.png
+            stem = "images/slide_" + m.group(6)
+        else:  # 已物化的 shot_HH_MM_SS.(avif|webp|png)
             ts = ":".join(m.group(i) for i in (3, 4, 5))
-            filename = "images/shot_" + ts.replace(":", "_") + ".png"
-        screenshots.append({"desc": desc, "timestamp": ts, "file": filename})
+            stem = "images/shot_" + ts.replace(":", "_")
+        screenshots.append({"desc": desc, "timestamp": ts, "stem": stem})
 
     title_match = re.search(r"^#\s+(.+)$", text, re.M)
     return {
@@ -617,7 +631,7 @@ class QA:
                 if abs(ratio - 16 / 9) > 0.05:
                     odd_ratio.append({"src": i["src"], "ratio": round(ratio, 3)})
 
-        # 未物化：post_process 会把缺失图片的占位符原样留在正文里 → 浏览器请求 SCREENSHOT:... / shot_*.png
+        # 未物化：post_process 会把缺失图片的占位符原样留在正文里 → 浏览器请求 SCREENSHOT:... / shot_*.{avif,webp,png}
         placeholders = [
             img for img in data["plainImages"]
             if (img["src"] or "").startswith("SCREENSHOT:") or "shot_" in (img["src"] or "")
@@ -710,14 +724,15 @@ class QA:
     def qa_image_files(self):
         missing, too_small, listed = [], [], []
         for s in self.expected["screenshots"]:
-            path = ROOT / s["file"]
-            if not path.exists():
-                missing.append(s["file"])
+            path = image_file(s["stem"])
+            if path is None:
+                missing.append(s["stem"] + ".{" + ",".join(e.lstrip(".") for e in IMG_EXTS) + "}")
                 continue
+            name = s["stem"] + path.suffix
             size = path.stat().st_size
-            listed.append({"file": s["file"], "bytes": size})
+            listed.append({"file": name, "bytes": size})
             if size < 20_000:
-                too_small.append({"file": s["file"], "bytes": size})
+                too_small.append({"file": name, "bytes": size})
         checks = {"listed": listed, "missing": missing, "too_small": too_small,
                   "passed": not missing}
         self.report["checks"]["image_files"] = checks
