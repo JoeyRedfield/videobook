@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来哪些人将被淘汰？AI 革命与「永久性底层阶级」的出现</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            width: 100%;
+            min-width: 0;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 章节目录 ── */
+        .book-toc {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            margin: 16px 16px 0;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 14px;
+        }
+        .book-toc summary { cursor: pointer; font-weight: 600; }
+        .book-toc nav { max-height: 55vh; overflow-y: auto; overflow-wrap: anywhere; }
+        .book-toc ul { list-style: none; margin: 8px 0; padding: 0; }
+        .book-toc ul ul { padding-left: 16px; }
+        .book-toc a { display: block; padding: 3px 0; }
+        .book-content :is(h2, h3) { scroll-margin-top: 88px; }
+        @media (min-width: 1440px) {
+            .book-toc { position: fixed; width: 280px; top: 60px; left: calc(50% - 700px); margin: 0; }
+            .book-toc nav { max-height: calc(100vh - 140px); }
+            .book-content :is(h2, h3) { scroll-margin-top: 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            overflow-wrap: anywhere;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="book-toc"><details open><summary>目录</summary><nav aria-label="章节目录"><div class="toc">
+<ul>
+<li><a href="#1">1. 标准答案的黄昏</a></li>
+<li><a href="#2">2. 印度工厂里的「职业葬礼」</a></li>
+<li><a href="#3-meta">3. Meta 的毫米级监控与电子木乃伊</a></li>
+<li><a href="#4">4. 从租赁到买断：劳动关系的一次根本塌方</a></li>
+<li><a href="#5-ai">5. 「我的活儿 AI 干不了」：三层错觉</a><ul>
+<li><a href="#51">5.1 直接替代之外：人挤人的薪资塌方</a></li>
+<li><a href="#52-ai">5.2 「AI 太糙」恰恰是最恐怖的地方</a></li>
+<li><a href="#53">5.3 土木工程的预演：从设计者到背锅人</a></li>
+</ul>
+</li>
+<li><a href="#6">6. 数字世界的供给爆炸与碳基需求的天花板</a></li>
+<li><a href="#7">7. 为什么这次不同：机器第一次替代大脑</a></li>
+<li><a href="#8-1-99">8. 图钉型社会：1% 与剩下的 99%</a></li>
+<li><a href="#9">9. 湿件：人类作为廉价执行单元</a></li>
+<li><a href="#10">10. 「永久性底层阶级」：福特主义的失灵与剥削的消失</a></li>
+<li><a href="#11">11. 那到底该选什么：外溢效应与三种不可替代的特质</a><ul>
+<li><a href="#111">11.1 无法预测，但可以判断</a></li>
+<li><a href="#112">11.2 三种不可替代的特质</a></li>
+</ul>
+</li>
+<li><a href="#12">12. 结语：机器终于是机器，人终于可以做回人</a></li>
+<li><a href="#_2">附：官方参考与延伸阅读</a></li>
+</ul>
+</div>
+</nav></details></aside>
+    <article class="book-content">
+        <h1 id="ai">未来哪些人将被淘汰？AI 革命与「永久性底层阶级」的出现</h1>
+<blockquote>
+<p><strong>平台</strong>：Bilibili · <strong>作者</strong>：汤山老王 · <strong>时长</strong>：19:42 · <strong>发布</strong>：2026-06-11 · <strong>BV 号</strong>：BV1X3Er6DEXP</p>
+<p><strong>原视频</strong>：<a href="https://www.bilibili.com/video/BV1X3Er6DEXP">未来哪些人将被淘汰？AI革命，一个永久性的底层阶级正在出现</a></p>
+<p><strong>内容提要</strong>：这一期不讲模型参数，也不讲技术路线，而是从一段「印度工厂全员头顶摄像头工作」的视频讲起，讨论一件更冷的事：AI 正在把人的职业技能蒸馏成可无限复制的数据，劳动关系从「租赁」变成「买断」，金字塔式的传帮带晋升体系被截断，社会结构从橄榄型滑向图钉型。讲者在最后给出一个并不乐观但并不绝望的判断——真正稀缺的，是那些没有标准答案的能力。</p>
+</blockquote>
+<h2 id="_1">目录</h2>
+<div class="toc">
+<ul>
+<li><a href="#1">1. 标准答案的黄昏</a></li>
+<li><a href="#2">2. 印度工厂里的「职业葬礼」</a></li>
+<li><a href="#3-meta">3. Meta 的毫米级监控与电子木乃伊</a></li>
+<li><a href="#4">4. 从租赁到买断：劳动关系的一次根本塌方</a></li>
+<li><a href="#5-ai">5. 「我的活儿 AI 干不了」：三层错觉</a><ul>
+<li><a href="#51">5.1 直接替代之外：人挤人的薪资塌方</a></li>
+<li><a href="#52-ai">5.2 「AI 太糙」恰恰是最恐怖的地方</a></li>
+<li><a href="#53">5.3 土木工程的预演：从设计者到背锅人</a></li>
+</ul>
+</li>
+<li><a href="#6">6. 数字世界的供给爆炸与碳基需求的天花板</a></li>
+<li><a href="#7">7. 为什么这次不同：机器第一次替代大脑</a></li>
+<li><a href="#8-1-99">8. 图钉型社会：1% 与剩下的 99%</a></li>
+<li><a href="#9">9. 湿件：人类作为廉价执行单元</a></li>
+<li><a href="#10">10. 「永久性底层阶级」：福特主义的失灵与剥削的消失</a></li>
+<li><a href="#11">11. 那到底该选什么：外溢效应与三种不可替代的特质</a><ul>
+<li><a href="#111">11.1 无法预测，但可以判断</a></li>
+<li><a href="#112">11.2 三种不可替代的特质</a></li>
+</ul>
+</li>
+<li><a href="#12">12. 结语：机器终于是机器，人终于可以做回人</a></li>
+<li><a href="#_2">附：官方参考与延伸阅读</a></li>
+</ul>
+</div>
+
+<hr />
+<h2 id="1">1. 标准答案的黄昏</h2>
+<p><em>(参考时间: 00:00)</em></p>
+<p>过去的社会，奖励的是遵循标准答案的人。</p>
+<p>学习好，就容易找工作；按流程办事，就不会受到处罚；踏实执行既有的逻辑，就有口饭吃。这套逻辑统治了不止一代人的成长路径，也塑造了几乎所有家长的教育直觉。但在讲者看来，<strong>这套逻辑在未来将彻底失效</strong>。</p>
+<p>眼下的时间点很特殊：2026 年高考正在进行，千万级朝气蓬勃的年轻人正在为选什么样的专业而迷茫，中小学的家长们也在为孩子的培养方式而焦虑。几乎所有人都在问同一个问题——学什么，才不会被 AI 淘汰。</p>
+<p>作为恰逢人工智能全面爆发的这一代人，大家可能根本没有意识到：我们这些所谓「过来人」的几乎所有经验，都将不再适用。原因很简单，<strong>AI 时代是一个从未有人见过的世界</strong>。用旧地图寻找新大陆，注定只能找到旧大陆的边缘。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_00_03.avif" alt="讲者在书房镜头前讲述：过去社会奖励的是遵循标准答案的人" loading="lazy">   <p class="video-caption">📷 讲者在书房镜头前讲述：过去社会奖励的是遵循标准答案的人<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=3" target="_blank" rel="noopener">回到原视频 (00:00:03)</a></p> </div>
+
+<p>这一期视频要做的，不是预测哪个专业会火，而是把「为什么会这样」拆开来看。讲者的论证顺序是：先看已经发生的事，再看正在发生的事，最后看社会结构会被推到哪里，以及在这样的结构里，一个人还能抓住什么。</p>
+<h2 id="2">2. 印度工厂里的「职业葬礼」</h2>
+<p><em>(参考时间: 00:35)</em></p>
+<p>最近，一段发生在印度工厂的视频在科技圈里疯传：全部工人头顶摄像头工作，摄像头对准的不是人脸，而是他们手上的动作。</p>
+<p>这是美国一家专门从事「数字分身与工作流提炼」的 AI 初创公司，在全球 71 个国家招募到的 4000 多名工人。招募条件写得很清楚：<strong>每人每周需要提交 10 个小时工作过程的手部录像</strong>。按这个规模折算，这家公司每月能收到超过 16 万小时的视频素材，然后全部拿去喂养 AI 模型。</p>
+<p>这么做的目的，是让人工智能更好地理解和学习人类在现实世界中的工作逻辑。这个过程有一个专门的名字：<strong>AI 蒸馏</strong>。</p>
+<p>所谓蒸馏，就是通过大模型去掉你作为人类的情感杂质，只留下企业所需要的特定技能，进而训练出一个永不知疲惫的数字克隆版的你。这个克隆可以在云端、也可以在现实中 7×24 小时地工作，并最终抢走你的饭碗。说得再直白一点：<strong>让你亲手背叛你自己，出卖你赖以生存的职业技能</strong>。而这一切的代价，仅仅是每小时 15 美元——作为愿意配合采集的工人的奖励。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[工人头顶摄像头] --&gt; B[每周 10 小时手部录像]
+  B --&gt; C[全球 71 国 4000 名工人汇聚素材]
+  C --&gt; D[大模型蒸馏：剥离情感，只留技能]
+  D --&gt; E[7×24 小时数字克隆]
+  E --&gt; F[替代工人本人]
+</code></pre></div>
+
+<p>这些为了眼前生计而配合采集的人们，也许并不知道什么是通用人工智能。但这件事足以让我们这些冷眼旁观的同类细思极恐。讲者用了一句很重的话来概括这种处境：</p>
+<blockquote>
+<p>你以为你在上班，其实你是在为自己的职业举行一场葬礼。一旦 AI 学会了你的逻辑，你就可以入土为安了。</p>
+</blockquote>
+<div class="video-card screenshot-card">   <img src="images/shot_00_00_40.avif" alt="讲者讲述印度工厂里全部工人头顶摄像头工作" loading="lazy">   <p class="video-caption">📷 讲者讲述印度工厂里全部工人头顶摄像头工作<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=40" target="_blank" rel="noopener">回到原视频 (00:00:40)</a></p> </div>
+
+<p>这里的关键不在于「一个工人被替代」，而在于<strong>训练数据的获取方式</strong>：过去，行业经验需要几十年师徒传承才能沉淀；现在，企业只要付出极低的时薪，就能让工人自己把动作、判断和窍门一帧一帧地录下来，主动交出去。劳动力不仅在生产产品，还在生产「替代自己的配方」。</p>
+<h2 id="3-meta">3. Meta 的毫米级监控与电子木乃伊</h2>
+<p><em>(参考时间: 01:49)</em></p>
+<p>如果说印度工厂还只是发生在遥远国度的「外包」，那么美国科技七巨头之一的 Meta，则把这套逻辑装进了自家员工的电脑。</p>
+<p>Meta 最近宣布，给所有员工的电脑强制部署监控软件，目的只有一个：<strong>以毫米级精度采集所有员工的电脑操作</strong>，最终把人类的操作逻辑、条件反射、本能经验，甚至是决策路径，全部蒸馏成数据并喂给 AI。</p>
+<p>这套监控的采集精度极其细腻。它能记录鼠标的每一段移动轨迹、悬停位置、点击坐标，甚至是滚轮滚动的幅度；还能完整捕捉键盘的输入节奏与停顿逻辑，乃至于编辑回改的动作（哪一步改错了，又是怎么改回来的）。</p>
+<p>这本质上就是把员工当成活体训练样本，把人的所有行为逻辑全部提炼成可供 AI 学习的轨迹数据。AI 需要学习的东西远比敲键盘复杂：</p>
+<ul>
+<li>你每天是怎样查看公司邮件的，优先级顺序如何；</li>
+<li>人类内部是如何协作调度的；</li>
+<li>处理突发问题的逻辑和流程是什么；</li>
+<li>乃至于人类是如何试错和迭代的。</li>
+</ul>
+<p>从此之后，员工上班的每一个动作都在成为 AI 的养料。讲者的说法是：大家正在成为<strong>亲手夺走自己饭碗的人</strong>。</p>
+<p>与此同时，Meta 宣布将在 2026 年再次裁员 10%，大约是 8000 人。自从迈入 AI 时代以来，这家科技巨无霸在全球范围内已经裁掉了超过 30% 的员工。一边采集人的行为去训练替代品，一边裁掉提供样本的人——这两件事放在一起看，逻辑非常清楚。</p>
+<p>类似的事情不仅仅发生在国外。国内的互联网企业和传统高薪行业，也同步开启了「蒸馏炼化数字人」之路。根据不少网友的发帖，公司把离职员工过去所有的聊天记录、工作文档、邮件回复全都喂给 AI，然后蒸馏出来一个前同事的「电子分身」。</p>
+<p>过去的同事离了职，是工位被清、账号注销，你走过去看一眼，还会感叹一下物是人非。现在则是<strong>人走了，但是他还在</strong>。你问他问题，这个数字人还能秒回。讲者给它起了个很贴切的名字：电子木乃伊。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_02_21.avif" alt="讲者讲述 Meta 监控连编辑回改的动作也一并记录" loading="lazy">   <p class="video-caption">📷 讲者讲述 Meta 监控连编辑回改的动作也一并记录<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=141" target="_blank" rel="noopener">回到原视频 (00:02:21)</a></p> </div>
+
+<h2 id="4">4. 从租赁到买断：劳动关系的一次根本塌方</h2>
+<p><em>(参考时间: 03:30)</em></p>
+<p>为什么这些事情会让人脊背发凉？因为它们指向的不是某个岗位的消失，而是人类社会延续了近 200 年的劳动关系和契约本质，正在发生前所未有的根本性塌方。</p>
+<p>过去，资本与劳动的关系更像是<strong>租赁</strong>。雇主花钱租用你一天 8 小时的体力和脑力；你下班之后，你的技能、经验和智慧依然属于你自己。你甚至还可以用这些属于自己的技能，去和资方讨价还价——这是劳动者议价能力的来源。</p>
+<p>但在 AI 时代，这种关系变成了<strong>买断</strong>。资本通过大模型蒸馏了你的劳动逻辑，复制了你的知识，数字化了你的工作技巧。一旦你的知识被编码进大模型，你个人便失去了绝大部分存在的价值：企业不再需要年复一年支付高昂的薪水来留住所谓的老员工，因为老员工的技能已经被永久性地留在了服务器集群里面。</p>
+<p>人类的经验，于是变成了可无限复制、甚至能自主开始迭代升级的「数字切片」，供公司甚至毫不相关的其他人，在未来无数次地免费使用。讲者把这叫做<strong>知识平权</strong>——注意，这是带着讽刺意味的说法：知识被平权了，掌握知识的人反而被贬值了。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[传统劳动关系：租赁] --&gt; A1[租用 8 小时体力与脑力]
+  A1 --&gt; A2[下班后技能仍归自己]
+  A2 --&gt; A3[用技能与资方议价]
+  B[AI 时代劳动关系：买断] --&gt; B1[蒸馏劳动逻辑，复制知识]
+  B1 --&gt; B2[技能永久留在服务器]
+  B2 --&gt; B3[可无限复制、自主迭代]
+  B3 --&gt; B4[个人失去议价权]
+</code></pre></div>
+
+<p>这也导致了一个极为讽刺的现实：<strong>你在公司的资历越高、薪酬越高、成果越多，你可能距离自己被彻底替代的那一天就越近</strong>。因为被蒸馏得最充分的，恰恰是那些最有经验的人。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_03_41.avif" alt="讲者讲述过去资本与劳动的关系更像是「租赁」" loading="lazy">   <p class="video-caption">📷 讲者讲述过去资本与劳动的关系更像是「租赁」<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=221" target="_blank" rel="noopener">回到原视频 (00:03:41)</a></p> </div>
+
+<h2 id="5-ai">5. 「我的活儿 AI 干不了」：三层错觉</h2>
+<p><em>(参考时间: 04:36)</em></p>
+<p>面对这样的趋势，很多人第一反应是：我的工作有特殊性，AI 没有办法取代。常见的说法有三种——我是做体力活的、我是做销售的、我是开网约车的，AI 不会影响到我。</p>
+<p>讲者的判断很直接：这个想法极其幼稚和危险。接下来他用三层反驳，把这三种错觉逐一拆开。</p>
+<h3 id="51">5.1 直接替代之外：人挤人的薪资塌方</h3>
+<p><em>(参考时间: 04:36)</em></p>
+<p>到目前为止，确实 AI 可能不会直接影响某些行业的饭碗。但问题在于：<strong>被 AI 直接抢走工作的那些人，会不会被迫跑过来和你抢饭吃？</strong></p>
+<p>讲者用外卖行业举了一个很直观的例子：假如本来市面上有 500 万个人跑外卖，现在变成 2000 万人都来跑外卖了——因为之前吃外卖的人，现在都开始送外卖了。人力资源的过量供应与需求的减少叠加在一起，必然会导致薪资水平的塌方。</p>
+<p>这远远不止是外卖行业。<strong>这是当前几乎所有行业都会面临的、类似之前土木工程专业所面临的困境</strong>：当一个行业开始接纳大量「被别处挤出来的人」，它的价格体系就会先崩，而不是等到技术直接替代每一个人。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_05_00.avif" alt="讲者讲述市面上原本 500 万人跑外卖" loading="lazy">   <p class="video-caption">📷 讲者讲述市面上原本 500 万人跑外卖<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p> </div>
+
+<h3 id="52-ai">5.2 「AI 太糙」恰恰是最恐怖的地方</h3>
+<p><em>(参考时间: 05:47)</em></p>
+<p>第二种说法更常见：AI 干活还是太糙了。它生成的代码全是 bug，它生成的人像经常多出两根手指，它写的报告是一股塑料味，根本没有办法直接引用。所以 AI 顶多也就是干点基础的辅助性工作，高阶的活还得靠人类。</p>
+<p>讲者的反问是：<strong>恰恰是因为如此，AI 对人类职场生态的破坏才会显得尤为恐怖</strong>。</p>
+<p>原因在于任何一个成熟的行业——不论是医疗、法律、金融还是互联网——其运转和发展，都建立在一套完整的、金字塔式的「传帮带」晋升体系之上。这就像是一个游戏里的新手村：企业招募大量刚刚毕业的应届生，允许他们犯错，允许他们手忙脚乱，给他们支付虽然不高但能养活自己的薪水；前期让他们端茶倒水、贴发票、写初级代码、查基础法律条款，在这些脏活累活的过程中逐渐熟悉行业、积累业务经验。在这个长达三五年的进化中，最终会有一部分人脱颖而出，成为团队的中坚力量。</p>
+<p>这套体系有一个隐含前提：<strong>新手的工作产出可以不完全达标，因为企业买的是他的成长曲线</strong>。而 AI 恰好击中了这个前提。</p>
+<p>2026 年的春季校招中，作为全球顶级科技神殿、曾经被视为直通硅谷的斯坦福大学计算机专业，遭遇了历史上从未有过的就业寒冬。更讽刺的是，与此同时，斯坦福计算机系接受了一家科技巨头 5 亿美元的捐赠，而这家公司在不久前刚刚用 AI 模型取代了 2400 名初级软件工程师。</p>
+<p>这就意味着，<strong>企业已经开始不再愿意为人类的成长支付任何成本了</strong>。逻辑太简单了：既然一个 AI 提示词能在一秒钟之内生成及格线以上的代码、表格和基础文案，那我为什么还要花大量的真金白银，承担着员工离职和出错的风险，去辛辛苦苦培养一个毫无经验的大学毕业生呢？</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[传统晋升路径] --&gt; A1[打杂学习：容忍犯错]
+  A1 --&gt; A2[独立负责：积累业务经验]
+  A2 --&gt; A3[架构统筹：成为中坚力量]
+  B[AI 时代] --&gt; B1[初级工作被一秒生成]
+  B1 --&gt; B2[企业不再为成长付费]
+  B2 --&gt; B3[晋升阶梯被截断]
+  B3 --&gt; B4[新人连入场资格都没有]
+</code></pre></div>
+
+<p>这就是一个非常危险的转折点。在传统的职业生态中，人类通过「打杂学习—独立负责—架构统筹」的路径向上攀爬；但在 AI 时代，越来越少的人会给新毕业的人提供如此漫长的进化机会。未来的很多年轻人，<strong>除非自带不可替代的稀缺资源或顶尖天赋，否则连进入赛道的资格都将会被剥夺</strong>。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_07_04.avif" alt="讲者讲述斯坦福计算机系成为讨论对象" loading="lazy">   <p class="video-caption">📷 讲者讲述斯坦福计算机系成为讨论对象<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=424" target="_blank" rel="noopener">回到原视频 (00:07:04)</a></p> </div>
+
+<h3 id="53">5.3 土木工程的预演：从设计者到背锅人</h3>
+<p><em>(参考时间: 07:56)</em></p>
+<p>要理解这种「降级」是怎么发生的，最好的样本是土木工程——它比互联网早二十年经历了同一条曲线。</p>
+<p>曾经的土木工程师需要拥有深厚的力学知识，进行繁杂的微积分计算和各种数据分析。然而随着大量专业软件的普及，复杂的力学推导过程和耦合数值计算都被封装在软件内部，只需输入各种参数、完成填表，软件就能自动生成配筋图和计算书。</p>
+<p>土木工程师的属性随即发生了降级：<strong>从创造性的设计者，变成操作软件的熟练工，最后进一步退化成校核员与背锅人</strong>。</p>
+<p>为什么还要保留校核员？因为软件计算了一万次，它可以不用休息，但是它没有办法在法律文书上签字，更没有办法承担法律责任。这时候，无论你是 985 还是 211 的土木工程人，你的价值不再来自于学问，而仅仅是你拥有的那张<strong>可以被问责的证书</strong>。</p>
+<p>讲者用一句话总结了这个身份：<strong>人正在开始给 AI 背锅</strong>。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_08_13.avif" alt="讲者讲述软件自动生成配筋图和计算书" loading="lazy">   <p class="video-caption">📷 讲者讲述软件自动生成配筋图和计算书<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=493" target="_blank" rel="noopener">回到原视频 (00:08:13)</a></p> </div>
+
+<h2 id="6">6. 数字世界的供给爆炸与碳基需求的天花板</h2>
+<p><em>(参考时间: 09:13)</em></p>
+<p>如果说土木工程行业的衰落，更多的是受到宏观经济和人口周期的影响，那么 AI 主导之下的新时代，大量行业将迎来一场<strong>速度更快、烈度更猛的产能过剩</strong>。</p>
+<p>差别在于物理世界的约束。建造一栋摩天大楼、修筑一条高铁，都受到物理规律的限制：它总是需要时间，工程机械的运转速度也有其物理极限；让地产价格见顶的资金、人口和政策，也都是逐渐上压力的。因此土木工程行业从起步到见顶，至少需要花费数十年的时间——这给了从业者一定的缓冲和调整期。</p>
+<p>但是 AI 加持之下的数字世界，供给的爆炸是瞬间的。光波在存储中传输的字节，不受重力和摩擦力的约束。只要算力允许，大模型可以在一天之内生成过去全人类一千年内画出的插画，可以在一周之内写出比整个开源社区历史积累还要多的代码行数。从供给的角度来看，AI 未来在很多领域的产出，大概率是无穷无尽的。</p>
+<p>但在需求端，消费这些内容的是我们人类。人类的注意力、阅读速度、视觉处理能力和每天的时间上限，是由碳基生物的生理结构所决定的，存在着绝对的生理极限。</p>
+<p><strong>当无限的供给遇到有限的需求时，真正危险的还不是失业，而是劳动价值瞬间归零。</strong></p>
+<p>讲者举了三个行业的例子，说明这种归零是如何发生的：</p>
+<ul>
+<li><strong>报告与插画</strong>：过去写一篇高质量的行业分析报告，或者画一张精美的商业插画，能卖个一万块钱，因为整个市场上拥有这种思考深度和美术功底的人寥寥无几，那是稀缺资产。现在任何一个刚刚入职的实习生，只要用一个好一点的 AI 工具，配合互联网上大量的数据，10 分钟之内就能拼凑出一篇看起来同样结构严密、语言专业的报告。</li>
+<li><strong>外贸谈判</strong>：过去一个能用流利德语或者阿拉伯语谈下几百万订单的金牌外贸经理，是企业的稀缺资产。现在跨境电商用 AI 销售助手，一秒钟就能用 20 多种地道的语言，同时跟全球 10 万个客户进行极限的商务谈判。</li>
+<li><strong>法律与审计</strong>：过去需要几十个名校的法律硕士通宵几个星期去抠几万页并购合同，现在 AI 几分钟就能把所有的合同漏洞全部给揪出来。</li>
+</ul>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[AI 生产：供给趋于无限] --&gt; C[稀缺性消失]
+  B[人类消费：注意力与时间有生理上限] --&gt; C
+  C --&gt; D[行业利润被瞬间稀释]
+  D --&gt; E[劳动价值归零]
+</code></pre></div>
+
+<p>当原本高门槛的供给变成无限的时候，很多行业的利润将被瞬间稀释，人类社会的结构将被彻底地重塑。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_09_52.avif" alt="讲者讲述当无限的供给遇到有限的需求时" loading="lazy">   <p class="video-caption">📷 讲者讲述当无限的供给遇到有限的需求时<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=592" target="_blank" rel="noopener">回到原视频 (00:09:52)</a></p> </div>
+
+<h2 id="7">7. 为什么这次不同：机器第一次替代大脑</h2>
+<p><em>(参考时间: 10:49)</em></p>
+<p>有人会说：工业革命不也淘汰过大量工人吗？社会不也走过来了？</p>
+<p>讲者的回答是：过去的工业革命，机器替代的是人的肌肉；而 AI 第一次开始替代人的大脑。这个差别不是程度上的，而是方向上的。</p>
+<p>蒸汽机让 100 个工人变成 10 个工人，但是这 10 个工人的价值反而提高了——因为操作机器需要更高的技能，机器放大了人的产出。AI 不同：AI 可能让 100 个工程师变成 10 个工程师，并且这 10 个人的价值也在持续下降，因为 AI 本身也在不断地进步。</p>
+<p>换句话说，过去是「人 + 更强的工具 = 更值钱的人」；这一轮是「人 + 更强的工具 = 更不值钱的人」，因为工具本身正在接管判断。这也是后文那个「世纪难题」的技术前提。</p>
+<h2 id="8-1-99">8. 图钉型社会：1% 与剩下的 99%</h2>
+<p><em>(参考时间: 11:06)</em></p>
+<p>在科幻题材的赛博世界里，作者其实早就做出过预测：随着人工智能的普及，维持曾经橄榄型中产阶级社会的根基将不复存在，取而代之的是一个极度撕裂成图钉状的两极世界。</p>
+<p>站在图钉尖端的那 1%，是通用人工智能的拥有者，是算力中心的控制者，是掌握核心资本、数据壁垒、电力供应与决策权的「赛博包工头」。他们根本不需要任何技能，因为他们掌握着制定规则的权利。未来这 1% 的寡头，将凭借无限的 AI 生产力收割全球绝大部分的财富。</p>
+<p>对他们而言，AI 是能够实现资本家终极梦想的完美工具：<strong>一种无需缴纳社保、绝不罢工、智商远超人类平均线、且随时可以扩容的绝对奴隶</strong>。</p>
+<p>而中间阶层，则会彻底沦为剩下 99% 的「无用阶层」。人类将第一次失去被需要的资格，且人在机器面前的比较优势也将会发生根本性的逆转。</p>
+<p>未来人类之所以还能保留一部分的工作，不是因为我们比 AI 更聪明，而是因为我们比某些高精度的机器人更为廉价。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[图钉型社会结构] --&gt; B[顶端 1%：AGI 与算力拥有者]
+  A --&gt; C[底部 99%：无用阶层]
+  B --&gt; B1[掌握资本、数据、电力与规则]
+  B --&gt; B2[凭无限 AI 生产力收割财富]
+  C --&gt; C1[失去被需要的资格]
+  C --&gt; C2[仅以廉价保留部分工作]
+</code></pre></div>
+
+<div class="video-card screenshot-card">   <img src="images/shot_00_11_25.avif" alt="讲者讲述顶端只占据总人口的 1%" loading="lazy">   <p class="video-caption">📷 讲者讲述顶端只占据总人口的 1%<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=685" target="_blank" rel="noopener">回到原视频 (00:11:25)</a></p> </div>
+
+<h2 id="9">9. 湿件：人类作为廉价执行单元</h2>
+<p><em>(参考时间: 12:05)</em></p>
+<p>讲者在这里引用了一个赛博朋克作品里的词：湿件（wetware）。</p>
+<p>湿件是硬件的反义词，指的是一种基于碳基生物、能靠简单饮食实现自我功能、自我修复的廉价计算与执行单元。</p>
+<p>我们将被分配去处理那些 AI 和高端机器人不屑于做、或者从成本上来说不划算的脏活累活。成本账算得很清楚：一台能够精准上下楼梯、分解复杂异形包裹、还能够察言观色提供情绪价值的双足机器人，造价可能高达数十万美元，且需要昂贵的维护和高耗能的电池供电；而一个人呢，只需要每天提供三顿廉价的碳水化合物、给一个狭小的床位，甚至可以在生病的时候，通过自身的免疫系统免费自愈，根本不需要高昂的硬件维护。</p>
+<p>**在机器人成本降到足够低之前，「人」本身就是最便宜的通用机器人。**这句话听起来像玩笑，但它正是「无用阶层」还能被保留一部分工作的经济学解释。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_12_15.avif" alt="讲者讲述人类将会沦为赛博朋克中所说的「湿件」" loading="lazy">   <p class="video-caption">📷 讲者讲述人类将会沦为赛博朋克中所说的「湿件」<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=735" target="_blank" rel="noopener">回到原视频 (00:12:15)</a></p> </div>
+
+<h2 id="10">10. 「永久性底层阶级」：福特主义的失灵与剥削的消失</h2>
+<p><em>(参考时间: 12:55)</em></p>
+<p>《纽约时报》前段时间发表了一篇长文，题目就叫做：硅谷正在严阵以待一个永久性底层阶级的出现。文章里提到，硅谷作为 AI 的前沿阵地，这里面绝大部分从业者都认为，普通人类已经完蛋了。</p>
+<p>这个判断不是情绪，它有宏观经济学上的根据。从宏观经济的视角来看，过去的几次工业革命虽然短期内也摧毁了大量的旧岗位，但最终通过降低生产成本、扩大市场规模，创造出了更多的新型岗位，实现了一定程度的财富再分配。然而，以通用人工智能为代表的这轮 AI 浪潮，正在展现出一种前所未有的<strong>极高垄断性与极低的边际成本</strong>。</p>
+<p><strong>首先是生产资料的极限集中。</strong> 算力和海量数据，正在以前所未有的速度向少数科技巨头集中。这不再是资本家买了几台纺纱机，而是少数实体正在垄断全人类文明成果的解释权。</p>
+<p><strong>更重要的是财富分配的超级剪刀差正在形成。</strong> 当 AI 可以低成本、无限次复制顶尖智力的时候，那些所谓高门槛、高成本的技能，正在面临现实意义上的价值归零。资本回报率正在以一种前所未有的速度远超劳动回报率。</p>
+<p>而这也恰恰是 AI 浪潮截止目前没有人能给出答案的核心悖论。</p>
+<p>过去几次工业革命成功的本质，都是建立在<strong>福特主义</strong>的逻辑之上：让工人买得起自己制造的汽车，也就是通过扩大中产阶级来培育更为庞大的消费市场，从而实现资本的增值循环。蒸汽革命、电气化革命，乃至于互联网革命都是这样：虽然破坏了旧岗位，但是通过对全新工作的赋能，其实是提高了人在其中的价值，这个过程就是催生出更多中产阶级的过程。</p>
+<p>但是 AI 不仅仅是劳动工具的提升，而是让<strong>劳动者和劳动工具的界限变得彻底模糊</strong>。这让它从本质上和之前任何一次技术革命都显得截然不同：当工具能够自己完成判断，所谓「赋能」就失去了对象。</p>
+<p>现代社会赖以生存的基石，便是阶级之间的相互需要：资本家需要工人的劳动，统治者需要被统治者的纳税与兵员，工人则需要社会和政府维持公共供养体系。正是这种相互需要构成了社会的雏形，也是福利制度和人权观念共同的底层土壤。</p>
+<p>然而当 AI 剥离了 99% 普通人的劳动价值，社会学意义上的<strong>剥削甚至就变成了一种奢望</strong>：很多人连被剥削的资格都没有了，取而代之的是让人窒息的无用感。</p>
+<p>人类将首次面对一个庞大的无用阶级。由于不再需要普通人提供的劳动和税收，顶层 1% 的寡头不仅在经济上完成了和他人的脱钩，在社会学和政治学上，也失去了向底层妥协、提供社会福利和基本尊严的动机。而这才是我们真正要面对的世纪难题——<strong>到目前为止，还很少有人讨论到</strong>。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_13_04.avif" alt="讲者以硅谷为例讲述 AI 产业的垄断特征" loading="lazy">   <p class="video-caption">📷 讲者以硅谷为例讲述 AI 产业的垄断特征<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=784" target="_blank" rel="noopener">回到原视频 (00:13:04)</a></p> </div>
+
+<h2 id="11">11. 那到底该选什么：外溢效应与三种不可替代的特质</h2>
+<p><em>(参考时间: 15:35)</em></p>
+<p>回到开头的问题：年轻人到底该怎么选择自己的职业呢？</p>
+<h3 id="111">11.1 无法预测，但可以判断</h3>
+<p><em>(参考时间: 15:35)</em></p>
+<p>讲者先用历史做了一个类比。第二次工业革命之下，铁路和电刚刚被发现的时候，所有人都认为最赚钱的将会是建立电厂和铁路公司。但是殊不知，电力孵化出的现代流水线工厂、白色家电、通用电气和西门子，铁路网完善之后的零售业和房地产，等等这些才是真正的长期红利。</p>
+<p>要让一个刚刚知道电视是什么的人，去预测一个根本没有见过的世界，这本来就是不可能的。在科技史和创新理论中，有个现象被称为<strong>外溢效应</strong>，或者技术演化的不确定性：人类往往为了解决一个极为具体、狭小的眼前问题，意外发明了一种通用技术，而这项技术最终生根发芽的地方，其实跟它的出生地毫无关系。</p>
+<p>也就是说，AI 真正能够重构人类社会、创造万亿级价值的杀手级应用场景，现在可能还根本没有出现。所以不要轻易去赌所谓的「AI 应用」，真正吃香的专业现在也很难看出来。</p>
+<h3 id="112">11.2 三种不可替代的特质</h3>
+<p><em>(参考时间: 16:46)</em></p>
+<p>不过，虽然我们无法预测具体的专业，我们却可以根据 AI 注定的底层缺陷，大致预测出什么样特质的人，有能力享受到下一轮的技术红利。</p>
+<p>总结成一句话：<strong>那些把自己塑造成具备独立判断力、批判性同理心，以及拥有反算法直觉的创造性人才</strong>，然后尽可能地去选择一个没有标准答案、容错率极高、甚至边界都极其模糊的行业。</p>
+<p>具体来说，有三种能力：</p>
+<p><strong>第一，概念解构与重组的能力。</strong> AI 是一个全人类的知识库，但它是一个被动的响应者。这就需要人能「将风马牛不相及的两个领域结合在一起」，来创造一些新的东西。AI 擅长在一个既定的领域里面深挖，但只有人才有打破边界的能力：比如说把社会学、心理学与游戏设计结合，或者干脆把古典哲学融入到现代科幻创意。讲者举了两个例子：把传统的东方哲学和现代心理学相结合，形成正念数字排毒产业；把农业和游戏设计相结合，把即时反馈和任务驱动的游戏设计原理，应用在枯燥繁琐的农作物日常监控和培育上面。这种跨界的底层逻辑是 AI 很难自发形成的，所以专业本身未来将变得不再重要。</p>
+<p><strong>第二，真正的同理心。</strong> AI 可以模拟关心，但是它不能真正理解痛苦、喜悦和人类的社交本能。AI 非常擅长模仿意识，但是非常不擅长模仿数千万年来进化过来的人类的潜意识。能够敏锐洞察人类真实需求、心理困境，并且提出情感链接和精神抚慰的能力，是无法被标准化的。所以高阶的心理干预、高阶咨询、体验设计和社区运营等等职业，也和 AI 能形成互补。讲者判断，随着技术越来越强大，人类社会面临的心理危机——虚无感、孤独感和伦理冲突——会呈指数级上升；研究人为何为人、理解人类行为背后的非理性动机，一定会成为从商业营销到公共政策的最核心诉求。这些行业的核心在于打动人心和创造体验，这恰恰是主观的、没有标准答案的。</p>
+<p><strong>第三，反算法的直觉。</strong> 算法永远在寻找概率最大、最符合规律的结果；而人类历史上的伟大创新，比如艺术和科学的突破，往往来自于那些不合常理的灵光一现和叛逆直觉。敢于打破标准答案，在未来将是最宝贵的一种素质。</p>
+<p>也正是因此，讲者对家长说了一句很重的话：如果你现在还在把孩子训练成一个循规蹈矩的答题机器，那么即使他现在还在上小学，他在未来也注定已经失业了。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_17_00.avif" alt="讲者讲述边界极其模糊的行业" loading="lazy">   <p class="video-caption">📷 讲者讲述边界极其模糊的行业<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=1020" target="_blank" rel="noopener">回到原视频 (00:17:00)</a></p> </div>
+
+<h2 id="12">12. 结语：机器终于是机器，人终于可以做回人</h2>
+<p><em>(参考时间: 19:13)</em></p>
+<p>在标准化时代，人类为了迎合机器，把自己训练成了机器。在 AI 时代，机器已经彻底变成了机器，人类终于可以重新做回人类。</p>
+<p>讲者的祝语是：祝大家都能去发挥那些非理性的直觉、充满偏见的审美，以及无法被算法定义的创造力。世界本就没有对错之分，只有适应与否。</p>
+<div class="video-card screenshot-card">   <img src="images/shot_00_19_32.avif" alt="讲者讲述世界本就没有对错之分" loading="lazy">   <p class="video-caption">📷 讲者讲述世界本就没有对错之分<br><a href="https://www.bilibili.com/video/BV1X3Er6DEXP?t=1172" target="_blank" rel="noopener">回到原视频 (00:19:32)</a></p> </div>
+
+<h2 id="_2">附：官方参考与延伸阅读</h2>
+<ul>
+<li>原视频：<a href="https://www.bilibili.com/video/BV1X3Er6DEXP">未来哪些人将被淘汰？AI革命，一个永久性的底层阶级正在出现</a>（Bilibili，汤山老王，2026-06-11，19:42）</li>
+<li>《纽约时报》长文《硅谷正在严阵以待一个永久性底层阶级的出现》——讲者在片中引用了标题与结论，未给出版本或链接，读者可按标题检索原文。</li>
+<li>片中关于 Meta 强制部署监控软件、2026 年裁员 10%（约 8000 人）、斯坦福计算机系 2026 年春招与 5 亿美元捐赠、某科技巨头以 AI 取代 2400 名初级软件工程师等事实，均为讲者口述，未在片中标注具体报道来源；引用前建议回到原始报道核对口径与时间。</li>
+<li>关于「外溢效应」与技术演化不确定性的讨论，可参考科技史与创新理论中关于通用目的技术（GPT, general purpose technology）的文献。</li>
+</ul>
+<hr />
+<p><em>本电子书由 <a href="https://github.com/Luke-Evan/videobook">videobook</a> 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+    <script>
+        const tocDetails = document.querySelector('.book-toc details');
+        if (tocDetails && window.matchMedia('(max-width: 1439px)').matches) {
+            tocDetails.open = false;
+            tocDetails.addEventListener('click', function(event) {
+                if (event.target.closest('a')) tocDetails.open = false;
+            });
+        }
+    </script>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('flowchart ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv);
+                }
+            });
+
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>
